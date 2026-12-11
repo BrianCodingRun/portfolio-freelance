@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     ],
   },
   devIndicators: false,
+  experimental: {
+    agentUpgrade: "security",
+  },
   turbopack: {
     rules: {
       "*.svg": {
