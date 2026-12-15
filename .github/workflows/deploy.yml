@@ -27,40 +27,32 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # Changement crucial : push est configuré sur 'false' temporairement pour scanner l'image locale d'abord
       - name: Build image locally
         uses: docker/build-push-action@v6
         with:
           context: .
           push: false
           load: true
-          tags: ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          tags: |
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
           build-args: |
-            NEXT_PUBLIC_API_WEBSITE_URL=${{secrets.NEXT_PUBLIC_API_WEBSITE_URL}}
-            NEXT_PUBLIC_MAPTILER_API_KEY=${{secrets.NEXT_PUBLIC_MAPTILER_API_KEY}}
+            API_WEBSITE_URL=${{ secrets.API_WEBSITE_URL }}
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ env.IMAGE_NAME }}:${{ github.sha }}
-          format: "table"
+          format: table
           exit-code: "1"
-          ignore-unfixed: true # Ignore les failles système qui n'ont pas encore de correctif officiel
-          vuln-type: "library" # Scanner UNIQUEMENT vos dépendances applicatives (votre projet Next.js)
-          severity: "CRITICAL" # Alerte uniquement sur les failles critiques bloquantes
+          ignore-unfixed: true
+          vuln-type: library
+          severity: CRITICAL
 
-      # Si le scan passe, l'image est poussée vers GHCR
       - name: Push image to GHCR
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          tags: |
-            ${{ env.IMAGE_NAME }}:latest
-            ${{ env.IMAGE_NAME }}:${{ github.sha }}
-          build-args: |
-            NEXT_PUBLIC_API_WEBSITE_URL=${{secrets.NEXT_PUBLIC_API_WEBSITE_URL}}
-            NEXT_PUBLIC_MAPTILER_API_KEY=${{secrets.NEXT_PUBLIC_MAPTILER_API_KEY}}
+        run: |
+          docker push ${{ env.IMAGE_NAME }}:${{ github.sha }}
+          docker tag ${{ env.IMAGE_NAME }}:${{ github.sha }} ${{ env.IMAGE_NAME }}:latest
+          docker push ${{ env.IMAGE_NAME }}:latest
 
   deploy:
     needs: build-and-push
@@ -68,6 +60,7 @@ jobs:
 
     permissions:
       contents: read
+      packages: read
 
     steps:
       - name: Deploy to VPS

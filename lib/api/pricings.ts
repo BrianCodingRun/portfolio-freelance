@@ -15,12 +15,9 @@ export type PricingComparisonCatalog = {
 
 export async function getActivePricings(): Promise<Pricing[]> {
   try {
-    const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_WEBSITE_URL}/pricings`,
-      {
-        next: { revalidate: 60, tags: ["pricings"] },
-      },
-    );
+    const res = await fetch(`${process.env.API_WEBSITE_URL}/pricings`, {
+      next: { revalidate: 60, tags: ["pricings"] },
+    });
 
     if (!res.ok)
       throw new Error(`Erreur récupération des offres: ${res.status}`);
@@ -37,7 +34,7 @@ export async function getPricingComparisonCatalog(
 ): Promise<PricingComparisonCatalog | null> {
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_API_WEBSITE_URL}/pricing-comparison?category=${category}`,
+      `${process.env.API_WEBSITE_URL}/pricing-comparison?category=${category}`,
       {
         next: {
           revalidate: 60,

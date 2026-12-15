@@ -51,6 +51,14 @@ export function buildMetadata({
     robots: {
       index,
       follow: index,
+      googleBot: {
+        index,
+        follow: index,
+        noimageindex: false,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
     },
     openGraph: {
       ...titleField,
