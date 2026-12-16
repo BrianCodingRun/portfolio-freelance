@@ -147,7 +147,7 @@ export default function AuditRequestForm({
         <div className="flex flex-col items-start gap-4">
           <Badge variant="secondary" className="font-normal">
             <ScanEye className="mr-1 size-3.5" />
-            Audit de site web — Nexmyr
+            Audit de votre site web
           </Badge>
 
           <div className="space-y-3">
@@ -155,7 +155,8 @@ export default function AuditRequestForm({
               level={1}
               className="text-3xl font-extrabold uppercase leading-tight tracking-tight text-neutral-800 dark:text-zinc-300 md:text-4xl"
             >
-              Donnons un nouveau regard à ton site.
+              Donnons un nouveau regard à{" "}
+              <span className="text-primary">ton site.</span>
             </Title>
 
             <Subtitle className="text-base leading-relaxed text-muted-foreground">

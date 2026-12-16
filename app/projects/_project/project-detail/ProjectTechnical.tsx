@@ -25,7 +25,7 @@ export function ProjectTechnical({ project }: Props) {
   return (
     <section>
       {/* <details> natif : accessible au clavier, contenu présent dans le HTML (SEO) */}
-      <details className="group border bg-card">
+      <details className="group border rounded-sm bg-card">
         <summary
           className={cn(
             "flex cursor-pointer list-none items-center justify-between gap-4 p-5",
@@ -109,7 +109,7 @@ function Step({
     <div className="flex items-start gap-3">
       <div
         className={cn(
-          "mt-0.5 flex size-7 shrink-0 items-center justify-center border",
+          "mt-0.5 flex size-7 shrink-0 items-center justify-center border rounded-sm",
           isProblem
             ? "border-red-300 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-400"
             : "border-green-300 bg-green-50 text-green-700 dark:border-green-800 dark:bg-green-950 dark:text-green-400",
@@ -138,7 +138,7 @@ function Step({
 
 function StackGroup({ title, items }: { title: string; items: Tech[] }) {
   return (
-    <div className="space-y-3 border border-border bg-background p-4">
+    <div className="space-y-3 border border-border bg-background rounded-sm p-4">
       <h4 className="text-sm font-semibold text-muted-foreground">{title}</h4>
       <ul className="flex flex-wrap gap-2">
         {items.map((tech) => (

@@ -1,55 +1,69 @@
 import {
-  DraftingCompass,
-  MapPin,
-  Sparkles,
-  User,
+  Gauge,
+  Lightbulb,
+  ShieldCheck,
+  Users,
   type LucideIcon,
 } from "lucide-react";
 
-export type WhyMeVisualId = "map" | "steps" | "code" | "chart";
-
 export type WhyMeItem = {
   id: string;
-  icon: LucideIcon;
   title: string;
   description: string;
-  visual?: WhyMeVisualId;
-  featured?: boolean; // carte inversée (fond primary)
-  className?: string; // placement dans la grille bento
+  icon: LucideIcon;
+  /** Chiffre ou indicateur mis en avant */
+  stat: { value: string; label: string };
+  /** Preuve concrète */
+  proof: string;
+  /** Valeur apportée, en mots-clés (affichés en monospace) */
+  tags: string;
 };
 
 export const whyMeData: WhyMeItem[] = [
   {
-    id: "local",
-    icon: MapPin,
-    title: "Ancré à La Réunion.",
+    id: "interlocuteur-unique",
+    icon: Users,
+    title: "Un interlocuteur unique, du début à la fin",
     description:
-      "Basé sur l'île de La Réunion, je me déplace pour vous rencontrer — pas besoin de visio, on peut se voir autour d'un café.",
-    visual: "map",
-    featured: true,
-    className: "lg:col-span-2 lg:row-span-2",
+      "Tu échanges directement avec Brian, le développeur qui conçoit et réalise ton projet. Aucun intermédiaire, aucune délégation : une relation directe et humaine à chaque étape.",
+    stat: { value: "1", label: "interlocuteur" },
+    proof: "Brian assure personnellement les échanges et le développement.",
+    tags: "Proximité · Simplicité · Continuité",
   },
   {
-    id: "unique-contact",
-    icon: User,
-    title: "Un guide, pas un intermédiaire.",
+    id: "comprendre-avant-de-developper",
+    icon: Lightbulb,
+    title: "Comprendre avant de développer",
     description:
-      "Pas d'agence, pas de chef de projet entre nous — je vous accompagne du premier échange à la mise en ligne.",
-    visual: "steps",
-    className: "lg:col-span-2",
+      "Chaque projet commence par une véritable réflexion sur ton activité, tes besoins et tes objectifs. L’idée n’est pas de vendre une solution toute faite, mais de construire celle qui répond réellement à tes attentes.",
+    stat: {
+      value: "4",
+      label: "étapes : découverte, analyse, proposition et validation",
+    },
+    proof: "Une méthode de travail structurée avant le développement.",
+    tags: "Pertinence · Adaptation",
   },
   {
-    id: "custom",
-    icon: DraftingCompass,
-    title: "Sur mesure, vraiment.",
+    id: "technique-au-service-du-projet",
+    icon: Gauge,
+    title: "La technique au service du projet",
     description:
-      "Pas de template recyclé — chaque site est pensé pour votre activité, pas pour n'importe qui.",
+      "Les choix technologiques ne sont pas dictés par les tendances, mais par les besoins réels du projet. Performance, architecture et maintenabilité font partie de la réflexion.",
+    stat: { value: "Lighthouse", label: "& Core Web Vitals" },
+    proof: "Démonstrations de réalisations et résultats de tests techniques.",
+    tags: "Performance · Évolutivité",
   },
   {
-    id: "convert",
-    icon: Sparkles,
-    title: "Pensé pour convertir.",
+    id: "rigueur",
+    icon: ShieldCheck,
+    title: "De la rigueur à chaque étape du projet",
     description:
-      "Un beau site c'est bien, un site qui attire de vrais clients c'est mieux.",
+      "Chaque réalisation fait l’objet d’une attention particulière, de la conception aux vérifications finales. Le travail ne s’arrête pas à l’écriture du code : il faut aussi s’assurer que le résultat fonctionne correctement.",
+    stat: {
+      value: "Tests",
+      label: "automatisés, fonctionnels et multi-écrans",
+    },
+    proof: "Résultats de tests et démonstrations concrètes.",
+    tags: "Soin · Fiabilité · Vérifié avant livraison",
   },
 ];

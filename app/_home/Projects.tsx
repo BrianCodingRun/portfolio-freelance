@@ -11,8 +11,6 @@ import { Construction } from "lucide-react";
 import Link from "next/link";
 
 export default function Projects({ projects }: { projects: Project[] }) {
-  const [featured] = projects;
-
   return (
     <Section className="xl:max-w-7xl">
       <Column>
@@ -51,7 +49,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
             className={cn(
               "mt-8 grid grid-cols-1",
               "md:grid-cols-2 xl:grid-cols-3",
-              "border-l border-t border-border",
+              "border-l border-t border-border rounded-sm",
             )}
           >
             {projects.map((project, index) => (
@@ -60,7 +58,7 @@ export default function Projects({ projects }: { projects: Project[] }) {
           </div>
         )}
 
-        <div className="flex items-center justify-between flex-wrap gap-4 px-5 py-4 border border-border bg-card my-6">
+        <div className="flex items-center justify-between flex-wrap gap-4 px-5 py-4 border border-border rounded-sm bg-card my-6">
           <div className="space-y-1">
             <p className="text-xl font-semibold text-neutral-800 dark:text-zinc-200">
               Chaque projet a son histoire.

@@ -51,7 +51,7 @@ export default function BentoJourney({
             <li key={chapter.slug} className={layout}>
               <Link
                 href={`/journey/${chapter.slug}`}
-                className="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden ring-1 ring-border transition duration-100 hover:ring-primary/50"
+                className="group relative isolate flex h-full min-h-72 flex-col justify-end overflow-hidden ring-1 ring-border rounded-sm transition duration-100 hover:ring-primary/50"
               >
                 {/* Image : niveaux de gris + teinte de marque, couleurs au survol */}
                 {chapter.image && (
@@ -126,15 +126,15 @@ export default function BentoJourney({
       </ol>
 
       {/* Conclusion + appel à l'action : traitée comme une dernière tuile pleine largeur */}
-      <div className="relative mb-14 mt-4 overflow-hidden bg-card p-6 ring-1 ring-border sm:p-10 lg:p-14">
+      <div className="relative mb-14 mt-4 overflow-hidden bg-card p-6 ring-1 ring-border rounded-sm sm:p-10 lg:p-14">
         {/* Repères d'angle, en écho au cadre de la section À propos */}
         <div
           aria-hidden
-          className="pointer-events-none absolute right-3 top-3 h-8 w-8 border-r-2 border-t-2 border-primary"
+          className="pointer-events-none absolute right-3 top-3 h-8 w-8 border-r-2 border-t-2 rounded-tr-sm border-primary"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute bottom-3 left-3 h-8 w-8 border-b-2 border-l-2 border-primary"
+          className="pointer-events-none absolute bottom-3 left-3 h-8 w-8 border-b-2 border-l-2 rounded-bl-sm border-primary"
         />
 
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">

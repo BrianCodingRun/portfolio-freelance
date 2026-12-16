@@ -90,118 +90,14 @@ export default function AboutMe({ profile }: { profile: UserType | null }) {
         </div>
         <div className="hidden md:block relative max-sm:w-full group">
           {/* GRAPHIC ELEMENT TOP RIGHT */}
-          <motion.div
-            initial={{
-              scaleY: 0,
-              top: "-16px",
-              right: "-16px",
-            }}
-            animate={{
-              scaleY: 1,
-              top: "-8px",
-              right: "-8px",
-            }}
-            transition={{
-              duration: 0.2,
-              delay: 0.4,
-              ease: "linear",
-              top: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-              right: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-            }}
-            className="absolute bg-primary -top-4 -right-4 w-0.5 h-12 origin-bottom"
-          />
-          <motion.div
-            initial={{
-              scaleX: 0,
-              top: "-16px",
-              right: "-16px",
-            }}
-            animate={{
-              scaleX: 1,
-              top: "-8px",
-              right: "-8px",
-            }}
-            transition={{
-              duration: 0.2,
-              ease: "linear",
-              delay: 0.6,
-              top: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-              right: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-            }}
-            className="absolute bg-primary -top-4 -right-4 w-12 h-0.5 origin-top-right"
+          <div
+            className="pointer-events-none absolute -top-2 -right-2 w-12 h-12 border-t-2 border-r-2 border-primary rounded-tr-sm"
+            aria-hidden="true"
           />
           {/* GRAPHIC ELEMENT BOTTOM LEFT */}
-          <motion.div
-            initial={{
-              scaleY: 0,
-              bottom: "-16px",
-              left: "-16px",
-            }}
-            animate={{
-              scaleY: 1,
-              bottom: "-8px",
-              left: "-8px",
-            }}
-            transition={{
-              duration: 0.2,
-              delay: 0.4,
-              ease: "linear",
-              bottom: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-              left: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-            }}
-            className="absolute -bottom-4 -left-4 w-12 h-0.5 bg-primary origin-top"
-          />
-          <motion.div
-            initial={{
-              scaleX: 0,
-              bottom: "-16px",
-              left: "-16px",
-            }}
-            animate={{
-              scaleX: 1,
-              bottom: "-8px",
-              left: "-8px",
-            }}
-            transition={{
-              duration: 0.2,
-              ease: "linear",
-              delay: 0.6,
-              bottom: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-              left: {
-                duration: 0.2,
-                delay: 1,
-                ease: "easeOut",
-              },
-            }}
-            className="absolute -bottom-2 -left-2 w-0.5 h-12 bg-primary origin-bottom-left"
+          <div
+            className="pointer-events-none absolute -bottom-2 -left-2 w-12 h-12 border-b-2 border-l-2 border-primary rounded-bl-sm"
+            aria-hidden="true"
           />
           <motion.div
             initial={{
@@ -214,17 +110,17 @@ export default function AboutMe({ profile }: { profile: UserType | null }) {
               duration: 0.4,
               ease: "easeIn",
             }}
-            className="p-4 border border-primary/20"
+            className="p-4 border border-primary/20 rounded-sm"
           >
             <Image
               src={profileBg.src}
               alt="Brian Coupama développeur web freelance à La Réunion"
               width={320}
               height={320}
-              className="w-full h-64 md:w-80 md:h-80 object-cover object-[center_-6px] grayscale sepia group-hover:grayscale-0 group-hover:sepia-0 transition-all"
+              className="w-full h-64 md:w-80 md:h-80 object-cover object-[center_-6px] grayscale sepia group-hover:grayscale-0 group-hover:sepia-0 transition-all rounded-tr-sm rounded-tl-sm"
               loading="eager"
             />
-            <div className="border border-primary/5 bg-primary-foreground p-4 space-y-1">
+            <div className="border border-primary/5 bg-primary-foreground p-4 space-y-1 rounded-br-sm rounded-bl-sm">
               <p className="text-primary uppercase text-sm font-medium">
                 Expertise locale
               </p>
@@ -235,8 +131,8 @@ export default function AboutMe({ profile }: { profile: UserType | null }) {
           </motion.div>
         </div>
       </div>
-      <div className="absolute overflow-hidden -z-30 -left-44 -bottom-32 w-52 -rotate-32">
-        <div className="grid grid-cols-3 justify-between">
+      <div className="absolute overflow-hidden -z-30 -left-120 -rotate-45 -bottom-52">
+        <div className="space-y-1">
           <SquareEffect />
           <SquareEffect />
           <SquareEffect />

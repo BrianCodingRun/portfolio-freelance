@@ -33,20 +33,29 @@ export default function AuditRequestConfirmation({
       </Section>
 
       <Text style={styles.paragraph}>
-        Je vais maintenant prendre le temps d'examiner personnellement ton site
-        afin d'identifier les points qui pourraient être améliorés.
+        Je vais examiner personnellement ton site afin d'identifier les
+        améliorations possibles et les pistes concrètes pour renforcer sa
+        qualité.
       </Text>
 
-      <Text style={styles.paragraph}>
-        Tu recevras mon retour sous <strong>48 heures ouvrées</strong>.
-      </Text>
+      <Section style={styles.delayBox}>
+        <Text style={styles.delayLabel}>TON RETOUR</Text>
+
+        <Text style={styles.delayValue}>48 heures ouvrées</Text>
+
+        <Text style={styles.delayDescription}>
+          Tu recevras mon analyse dans ce délai.
+        </Text>
+      </Section>
 
       <Text style={styles.paragraph}>À bientôt,</Text>
 
       <Text style={styles.signature}>
         Brian Coupama
         <br />
-        Développeur web indépendant — Nexmyr
+        <span style={styles.signatureRole}>
+          Développeur web indépendant — Nexmyr
+        </span>
       </Text>
 
       <Text style={styles.note}>
@@ -68,9 +77,9 @@ const styles = {
 
   heading: {
     color: "#0E0B07",
-    fontSize: "25px",
+    fontSize: "26px",
     fontWeight: "700",
-    lineHeight: "34px",
+    lineHeight: "36px",
     margin: "0 0 18px",
   },
 
@@ -78,7 +87,7 @@ const styles = {
     color: "#51483D",
     fontSize: "14px",
     lineHeight: "24px",
-    margin: "0 0 18px",
+    margin: "0 0 20px",
   },
 
   infoBox: {
@@ -103,12 +112,48 @@ const styles = {
     wordBreak: "break-all" as const,
   },
 
+  delayBox: {
+    backgroundColor: "#F4F0E8",
+    borderLeft: "3px solid #D89B42",
+    padding: "18px 16px",
+    margin: "24px 0",
+  },
+
+  delayLabel: {
+    color: "#827666",
+    fontSize: "10px",
+    fontWeight: "700",
+    letterSpacing: "1px",
+    margin: "0 0 8px",
+  },
+
+  delayValue: {
+    color: "#A76F20",
+    fontSize: "22px",
+    fontWeight: "700",
+    lineHeight: "30px",
+    margin: "0 0 4px",
+  },
+
+  delayDescription: {
+    color: "#827666",
+    fontSize: "12px",
+    lineHeight: "20px",
+    margin: "0",
+  },
+
   signature: {
     color: "#0E0B07",
-    fontSize: "13px",
-    fontWeight: "600",
+    fontSize: "14px",
+    fontWeight: "700",
     lineHeight: "22px",
     margin: "0 0 24px",
+  },
+
+  signatureRole: {
+    color: "#827666",
+    fontSize: "12px",
+    fontWeight: "400",
   },
 
   note: {

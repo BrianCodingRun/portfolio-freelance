@@ -22,7 +22,7 @@ export function ProjectCard({ project, index = 0 }: Props) {
     <article
       className={cn(
         "group relative isolate flex h-full flex-col",
-        "border-r border-b border-border bg-card p-3 sm:p-4",
+        "border-r border-b border-border bg-card p-3 sm:p-4 rounded-sm",
         "transition-colors duration-300 hover:bg-primary/5",
         "has-[a:focus-visible]:ring-2",
         "has-[a:focus-visible]:ring-primary",
@@ -31,7 +31,7 @@ export function ProjectCard({ project, index = 0 }: Props) {
       )}
     >
       {/* Image du projet */}
-      <div className="relative aspect-16/10 overflow-hidden border border-border bg-muted">
+      <div className="relative aspect-16/10 overflow-hidden border border-border rounded-sm bg-muted">
         {project.coverImage ? (
           <Image
             src={project.coverImage}
@@ -56,7 +56,7 @@ export function ProjectCard({ project, index = 0 }: Props) {
         {/* Index du projet */}
         <span
           aria-hidden="true"
-          className="absolute left-3 top-3 border border-border bg-card px-2 py-1 font-mono text-xs tracking-widest text-primary"
+          className="absolute left-3 top-3 border border-border bg-card rounded-sm px-2 py-1 font-mono text-xs tracking-widest text-primary"
         >
           {String(index + 1).padStart(2, "0")}
         </span>
@@ -91,7 +91,7 @@ export function ProjectCard({ project, index = 0 }: Props) {
             aria-label="Technologies utilisées"
             className="mt-4 flex items-center flex-wrap gap-2"
           >
-            {project.badges.slice(0, MAX_BADGES).map((badge, index) => (
+            {project.badges.slice(0, MAX_BADGES).map((badge) => (
               <li
                 key={badge.label}
                 className="font-mono tracking-tighter uppercase text-xs text-muted-foreground font-light"

@@ -52,7 +52,7 @@ export default function MentionsLegales() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="text-sm font-medium px-3 py-1.5 border border-border text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200"
+              className="text-sm font-medium px-3 py-1.5 border border-border rounded-sm text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200"
             >
               {s.label}
             </a>

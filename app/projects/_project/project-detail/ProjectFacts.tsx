@@ -21,7 +21,7 @@ export function ProjectFacts({ project }: Props) {
   return (
     <aside
       aria-labelledby="project-facts-title"
-      className="border bg-card p-5 lg:sticky lg:top-28"
+      className="border bg-card rounded-sm p-5 lg:sticky lg:top-28"
     >
       <h2 id="project-facts-title" className="mb-3 text-base font-semibold">
         Fiche projet

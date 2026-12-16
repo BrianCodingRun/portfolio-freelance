@@ -104,7 +104,7 @@ export default function PricingCategories({
               href={category.href}
               className="
                 group relative flex h-full flex-col
-                border border-border bg-card
+                border border-border bg-card rounded-sm
                 p-6 transition-colors duration-300
                 hover:border-primary
                 focus-visible:outline-2
@@ -126,10 +126,9 @@ export default function PricingCategories({
                   className="
                   object-cover object-center
                   grayscale sepia
-                  opacity-30
+                  opacity-50
                   transition-transform duration-300
                   group-hover:scale-105
-                  dark:opacity-35
                 "
                 />
 

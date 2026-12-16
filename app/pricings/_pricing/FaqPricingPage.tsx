@@ -74,7 +74,7 @@ export default async function FaqPricingPage() {
         </Accordion>
 
         {/* Contact */}
-        <section className="mx-auto w-full max-w-4xl border bg-card p-4 md:p-8 text-center space-y-4 my-6 md:my-12">
+        <section className="mx-auto w-full max-w-4xl border bg-card rounded-sm p-4 md:p-8 text-center space-y-4 my-6 md:my-12">
           <span className="block uppercase text-xs">
             Passons à {"l'"}action
           </span>

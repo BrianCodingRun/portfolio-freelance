@@ -21,8 +21,7 @@ export default function Footer() {
                 <Logo className="h-16 w-auto" />
               </Link>
               <p className="mt-2 tracking-wider max-w-xs">
-                Conception et développement de solutions web sur mesure à La
-                Réunion
+                Créateur de sites web sur-mesure et d'applications à La Réunion
               </p>
             </div>
 
@@ -41,7 +40,7 @@ export default function Footer() {
               Liens utiles
             </Title>
 
-            <ul className="space-y-3">
+            <ul className="space-y-2">
               {[
                 {
                   title: "Portfolio",
@@ -49,7 +48,7 @@ export default function Footer() {
                   ariaLabel: "Voir mes projets",
                 },
                 {
-                  title: "Tarifs",
+                  title: "Prestations",
                   href: "/pricings",
                   ariaLabel: "Consulter mes tarifs",
                 },
@@ -110,14 +109,19 @@ export default function Footer() {
                   ariaLabel: "Mon profil Linkedin",
                 },
               ].map((item, index) => (
-                <Link
+                <div
                   key={index}
-                  href={item.href}
-                  className="text-primary border border-primary/30 p-3 transition-all hover:border-primary hover:-translate-y-0.5"
-                  aria-label={item.ariaLabel}
+                  className="relative border border-primary/30 p-3 rounded-sm"
                 >
-                  {item.icon}
-                </Link>
+                  <Link
+                    href={item.href}
+                    target="_blank"
+                    className="before:absolute before:inset-0 before:content-[''] text-primary"
+                    aria-label={item.ariaLabel}
+                  >
+                    {item.icon}
+                  </Link>
+                </div>
               ))}
             </div>
           </div>

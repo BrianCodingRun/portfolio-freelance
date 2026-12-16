@@ -11,7 +11,7 @@ export function ProjectMetrics({ metrics }: Props) {
         // dt (le libellé) avant dd (la valeur) dans le DOM, inversés visuellement
         <div
           key={metric.label}
-          className="flex flex-col-reverse border bg-card px-4 py-3"
+          className="flex flex-col-reverse border bg-card rounded-sm px-4 py-3"
         >
           <dt className="text-sm text-muted-foreground">{metric.label}</dt>
           <dd className="text-2xl font-semibold tracking-tight">

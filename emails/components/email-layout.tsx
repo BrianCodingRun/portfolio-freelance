@@ -6,6 +6,7 @@ import {
   Head,
   Hr,
   Html,
+  Img,
   Link,
   Preview,
   Section,
@@ -28,11 +29,16 @@ export function EmailLayout({ preview, children }: EmailLayoutProps) {
         <Container style={styles.container}>
           {/* En-tête */}
           <Section style={styles.header}>
-            <Text style={styles.logo}>NEXMYR</Text>
-            <Text style={styles.tagline}>Développement web & applicatif</Text>
-          </Section>
+            <Img
+              src="http://localhost:3000/assets/nexmyr_logo.png"
+              alt="Nexmyr"
+              width="64"
+              height="64"
+              style={styles.logo}
+            />
 
-          <Hr style={styles.separator} />
+            <Text style={styles.tagline}>Sites web & applicatifs</Text>
+          </Section>
 
           {/* Contenu du message */}
           <Section style={styles.content}>{children}</Section>
@@ -41,7 +47,7 @@ export function EmailLayout({ preview, children }: EmailLayoutProps) {
 
           {/* Pied de page */}
           <Section style={styles.footer}>
-            <Text style={styles.footerBrand}>Nexmyr — Brian Coupama</Text>
+            <Text style={styles.footerBrand}>Nexmyr — Brian Coupama EI</Text>
 
             <Text style={styles.footerText}>
               Développeur web indépendant à La Réunion.
@@ -70,7 +76,7 @@ export function EmailLayout({ preview, children }: EmailLayoutProps) {
 const styles = {
   body: {
     backgroundColor: "#F4F0E8",
-    fontFamily: "Arial, Helvetica, sans-serif",
+    fontFamily: "'Trebuchet MS', Arial, Helvetica, sans-serif",
     margin: "0 auto",
     padding: "32px 16px",
   },
@@ -81,38 +87,42 @@ const styles = {
     borderRadius: "8px",
     margin: "0 auto",
     maxWidth: "560px",
-    padding: "0 32px",
+    padding: "0",
   },
 
   header: {
-    padding: "28px 0 20px",
+    backgroundColor: "#0E0B07",
+    padding: "32px 24px 24px",
+    textAlign: "center" as const,
   },
 
   logo: {
-    color: "#0E0B07",
-    fontSize: "24px",
-    fontWeight: "700",
-    letterSpacing: "3px",
-    margin: "0",
+    display: "block",
+    margin: "0 auto",
+    objectFit: "contain" as const,
   },
 
   tagline: {
-    color: "#827666",
-    fontSize: "12px",
-    margin: "6px 0 0",
+    color: "#D89B42",
+    fontSize: "10px",
+    fontWeight: "600",
+    letterSpacing: "2px",
+    textTransform: "uppercase",
+    margin: "16px 0 0",
+  },
+
+  content: {
+    padding: "32px 32px",
   },
 
   separator: {
     borderColor: "#E8DFD1",
-    margin: "0",
-  },
-
-  content: {
-    padding: "28px 0",
+    margin: "0 auto",
+    width: "89%",
   },
 
   footer: {
-    padding: "20px 0 24px",
+    padding: "24px 32px 28px",
   },
 
   footerBrand: {

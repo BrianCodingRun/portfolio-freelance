@@ -34,7 +34,7 @@ export function ConsentBanner() {
         "-translate-x-1/2",
         "w-[min(780px,calc(100vw-32px))]",
         "max-sm:bottom-0 max-sm:left-0 max-sm:right-0 max-sm:w-full max-sm:translate-x-0",
-        "bg-card text-card-foreground border border-border shadow-2xl",
+        "bg-card text-card-foreground border border-border rounded-sm shadow-2xl",
         "grid grid-cols-[1fr_0.25fr] max-sm:grid-cols-1 gap-3 items-center",
         "p-7 max-sm:p-5",
       ].join(" ")}
@@ -66,7 +66,7 @@ export function ConsentBanner() {
           {COLLECTED.map((item) => (
             <li
               key={item}
-              className="border border-border bg-muted px-2 py-0.5 text-sm tracking-wide text-muted-foreground"
+              className="border border-border bg-muted rounded-sm px-2 py-0.5 text-sm tracking-wide text-muted-foreground"
             >
               {item}
             </li>

@@ -119,7 +119,7 @@ export default async function JourneyChapterPage({ params }: PageProps) {
             </span>
             <Separator className="data-horizontal:w-3 bg-primary" />
             <span>{chapter.year}</span>
-            <span className="border border-primary/40 px-2 py-0.5 text-[10px] tracking-widest">
+            <span className="border border-primary/40 rounded-sm px-2 py-0.5 text-[10px] tracking-widest">
               {chapter.theme}
             </span>
           </div>
@@ -161,7 +161,7 @@ export default async function JourneyChapterPage({ params }: PageProps) {
 
       {chapter.achievement && (
         <Section className="xl:max-w-3xl pb-10">
-          <div className="border bg-primary-foreground p-6">
+          <div className="border bg-primary-foreground rounded-sm p-6">
             <p className="text-xs uppercase tracking-widest text-primary">
               Certification obtenue
             </p>
@@ -171,15 +171,15 @@ export default async function JourneyChapterPage({ params }: PageProps) {
             </h2>
 
             <div className="mt-4 flex flex-wrap gap-3 text-sm">
-              <span className="border px-3 py-1">
+              <span className="border rounded-sm px-3 py-1">
                 {chapter.achievement.level}
               </span>
 
-              <span className="border px-3 py-1">
+              <span className="border rounded-sm px-3 py-1">
                 {chapter.achievement.equivalent}
               </span>
 
-              <span className="border px-3 py-1">
+              <span className="border rounded-sm px-3 py-1">
                 {chapter.achievement.year}
               </span>
             </div>
@@ -189,7 +189,7 @@ export default async function JourneyChapterPage({ params }: PageProps) {
 
       {chapter.highlights && chapter.highlights.length > 0 && (
         <Section className="xl:max-w-3xl">
-          <div className="border bg-card p-6">
+          <div className="border bg-card rounded-sm p-6">
             <h2 className="uppercase text-lg text-foreground">
               Ce que cette étape {"m'a"} apporté
             </h2>
@@ -200,7 +200,7 @@ export default async function JourneyChapterPage({ params }: PageProps) {
                   key={index}
                   className="flex items-center gap-3 text-muted-foreground"
                 >
-                  <span className="h-2 w-2 bg-primary" />
+                  <span className="h-2 w-2 bg-primary rounded-sm" />
                   {item}
                 </li>
               ))}
@@ -273,7 +273,7 @@ function ChapterNavTile({
     <Link
       href={href}
       className={cn(
-        "group relative isolate flex min-h-36 flex-col justify-end overflow-hidden bg-card p-5 ring-1 ring-border transition duration-100 hover:ring-primary/50",
+        "group relative isolate flex min-h-36 flex-col justify-end overflow-hidden bg-card p-5 ring-1 ring-border rounded-sm transition duration-100 hover:ring-primary/50",
         isNext && "items-end text-right",
       )}
     >

@@ -65,7 +65,7 @@ export default function WhySection() {
             return (
               <article
                 key={benefit.number}
-                className="flex flex-col gap-5 border border-border p-7 md:p-9"
+                className="flex flex-col gap-5 border border-border rounded-sm p-7 md:p-9"
               >
                 <Icon
                   aria-hidden="true"

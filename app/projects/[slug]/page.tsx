@@ -112,7 +112,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               className={cn(
                 "mt-8 grid grid-cols-1",
                 "xl:grid-cols-2",
-                "border-l border-t border-border",
+                "border-l border-t border-border rounded-sm",
               )}
             >
               {others.map((project, index) => (

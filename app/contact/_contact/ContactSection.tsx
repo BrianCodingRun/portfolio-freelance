@@ -40,11 +40,11 @@ export default function ContactSection() {
 
             return (
               <Row
-                className="group justify-start border border-border bg-card p-4 transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5 sm:p-5"
+                className="group justify-start border border-border bg-card rounded-sm p-4 transition-colors duration-300 hover:border-primary/40 hover:bg-primary/5 sm:p-5"
                 key={item.label}
               >
                 {/* Icône */}
-                <div className="flex size-10 shrink-0 items-center justify-center border border-primary/20 bg-primary/10 sm:size-11">
+                <div className="flex size-10 shrink-0 items-center justify-center border border-primary/20 bg-primary/10 rounded-sm sm:size-11">
                   <Icon className="size-4 text-primary" aria-hidden="true" />
                 </div>
 
@@ -76,7 +76,7 @@ export default function ContactSection() {
           })}
 
           {/* Disponibilité */}
-          <Row className="justify-start border border-primary/20 bg-primary/5 px-4 py-4">
+          <Row className="justify-start border border-primary/20 bg-primary/5 rounded-sm px-4 py-4">
             <span className="relative flex size-2.5 shrink-0">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary opacity-40" />
               <span className="relative inline-flex size-2.5 rounded-full bg-primary" />
@@ -90,11 +90,11 @@ export default function ContactSection() {
 
         {/* Colonne droite — Carte de La Réunion */}
         <Column className="gap-0">
-          <div className="relative h-72 overflow-hidden border border-border bg-background sm:h-80 lg:h-full lg:min-h-80">
+          <div className="relative h-72 overflow-hidden border border-border bg-background rounded-tr-sm rounded-tl-sm sm:h-80 lg:h-full lg:min-h-80">
             <Map transparent className="size-full" />
           </div>
           {/* Légende */}
-          <Row className="pointer-events-none justify-start gap-3 bg-background/95 p-4 border border-border border-t-0">
+          <Row className="pointer-events-none justify-start gap-3 bg-background/95 p-4 border border-border border-t-0 rounded-br-sm rounded-bl-sm">
             <span
               className="h-1.5 w-6 shrink-0 bg-primary"
               aria-hidden="true"

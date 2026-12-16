@@ -146,7 +146,7 @@ export function ProjectsClient({ projects }: Props) {
             className={cn(
               "mt-8 grid grid-cols-1",
               "md:grid-cols-2 xl:grid-cols-3",
-              "border-l border-t border-border",
+              "border-l border-t border-border rounded-sm",
             )}
           >
             {projects.map((project, index) => (
@@ -157,7 +157,7 @@ export function ProjectsClient({ projects }: Props) {
       </div>
       <section
         aria-labelledby="pricing-cta-title"
-        className="mx-auto space-y-4 border bg-card p-4 text-center mb-12 md:p-8"
+        className="mx-auto space-y-4 border bg-card rounded-sm p-4 text-center mb-12 md:p-8"
       >
         <span className="block text-xs uppercase">Passons à l'action</span>
 

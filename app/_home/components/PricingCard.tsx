@@ -73,7 +73,7 @@ export default function PricingCard({ pricing }: PricingCardProps) {
     <article
       className={cn(
         "group relative flex h-full flex-col gap-6",
-        "border bg-card p-6 text-left",
+        "border bg-card p-6 text-left rounded-sm",
         "transition-colors duration-300",
         "hover:border-primary/50",
         "md:p-8",
@@ -82,9 +82,7 @@ export default function PricingCard({ pricing }: PricingCardProps) {
     >
       {/* Badge populaire */}
       {pricing.popular && (
-        <Badge className={"absolute -top-3 left-6 rounded-none"}>
-          ★ Populaire
-        </Badge>
+        <Badge className={"absolute -top-3 left-6"}>★ Populaire</Badge>
       )}
 
       {/* En-tête */}
@@ -169,7 +167,7 @@ export default function PricingCard({ pricing }: PricingCardProps) {
             variant: pricing.popular ? "default" : "outline",
             size: "default",
           }),
-          "mt-auto w-full rounded-none",
+          "mt-auto w-full",
           "transition-colors duration-200",
           !pricing.popular &&
             "hover:bg-primary dark:hover:bg-primary hover:text-primary-foreground",

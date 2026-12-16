@@ -87,7 +87,7 @@ export default async function Services() {
               <p className="mt-12 mb-6 text-sm text-muted-foreground text-center">
                 * TVA non applicable — art. 293B du CGI
               </p>
-              <div className="flex items-center justify-between flex-wrap gap-4 px-5 py-4 border border-border bg-card my-6">
+              <div className="flex items-center justify-between flex-wrap gap-4 px-5 py-4 border border-border bg-card my-6 rounded-sm">
                 <div>
                   <p className="text-xl font-semibold text-foreground">
                     Pas besoin {"d'un"} site web ?

@@ -1,50 +1,92 @@
 import { whyMeData } from "@/app/data/whyMeData";
 import Column from "@/components/Column";
 import Section from "@/components/Section";
-import Subtitle from "@/components/Subtitle";
-import Title from "@/components/Title";
-import { Separator } from "@/components/ui/separator";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import WhyMeCard from "./components/WhyMeCard";
 
 export default function WhyMe() {
   return (
-    <Section>
+    <Section className="xl:max-w-7xl">
       <Column>
-        <div className="w-full">
-          <div className="text-center md:mb-10">
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <Separator
-                orientation="horizontal"
-                className="bg-primary data-horizontal:w-10 data-horizontal:h-0.5"
+        <div className="grid w-full items-start gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          {/* ── COLONNE GAUCHE : message + CTA ── */}
+          <div className="lg:sticky lg:top-28">
+            <p className="flex md:items-center items-start md:flex-row flex-col-reverse md:gap-3 gap-1 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span
+                aria-hidden="true"
+                className="h-px w-20 md:w-8 bg-primary"
               />
-              <span className="max-sm:text-xs 2xl:text-lg text-base text-primary uppercase tracking-widest font-semibold">
-                Pourquoi me choisir
-              </span>
-              <Separator
-                orientation="horizontal"
-                className="bg-primary data-horizontal:w-10 data-horizontal:h-0.5"
-              />
-            </div>
-            <Title
-              level={2}
-              className="max-sm:text-3xl 2xl:text-3xl text-5xl font-bold text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight sm:max-w-xl mx-auto"
-            >
-              Des atouts <span className="text-primary">concrets.</span>
-            </Title>
-            <Subtitle className="max-sm:text-lg 2xl:text-xl text-xl leading-relaxed sm:max-w-lg sm:mx-auto">
-              Au-delà des compétences techniques, voici ce qui fait la
-              différence quand on travaille ensemble.
-            </Subtitle>
-          </div>
-        </div>
+              Nexmyr · Un seul interlocuteur
+            </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4">
-          {whyMeData.map((item, i) => (
-            <div key={item.id} className={cn("h-full", item.className)}>
-              <WhyMeCard item={item} index={i} />
+            {/* &nbsp; évite que le « ? » passe seul à la ligne */}
+            <h2 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-neutral-800 dark:text-zinc-200 md:text-5xl xl:text-6xl">
+              Pourquoi me <span className="text-primary">choisir&nbsp;?</span>
+            </h2>
+
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+              Confier ton site web ou ton application à{" "}
+              <strong className="font-semibold text-foreground">Nexmyr</strong>,
+              c’est travailler directement avec un développeur indépendant à
+              l’écoute de tes enjeux — sans intermédiaire, sans jargon opaque et
+              avec un vrai souci du détail.
+            </p>
+
+            <dl className="mt-8 max-w-xl space-y-1 border-t pt-6 font-mono text-xs leading-relaxed text-muted-foreground">
+              <div>
+                <dt className="inline font-semibold text-primary">Base : </dt>
+                <dd className="inline">
+                  La Réunion & accompagnement à distance
+                </dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-primary">
+                  Domaines :{" "}
+                </dt>
+                <dd className="inline">
+                  Sites vitrines, boutique en ligne, applications web, suivi &
+                  maintenance
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="https://calendly.com/nexmyr/premier-echange"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "w-full justify-center gap-2 sm:w-auto",
+                )}
+              >
+                Échanger sur ton projet
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+
+              <Link
+                href="/projects"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "lg" }),
+                  "w-full justify-center shadow-none sm:w-auto",
+                )}
+              >
+                Voir les réalisations
+              </Link>
             </div>
-          ))}
+          </div>
+
+          {/* ── COLONNE DROITE : 4 cartes ── */}
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {whyMeData.map((item, index) => (
+              <li key={item.id}>
+                <WhyMeCard item={item} index={index} />
+              </li>
+            ))}
+          </ul>
         </div>
       </Column>
     </Section>

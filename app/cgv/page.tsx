@@ -49,7 +49,7 @@ export default function CGVPage() {
             Dernière mise à jour :{" "}
             <span className="text-foreground font-medium">{LAST_UPDATE}</span>
           </p>
-          <div className="mt-4 p-4 border border-primary/20 bg-primary/5">
+          <div className="mt-4 p-4 border border-primary/20 bg-primary/5 rounded-sm">
             <p className="text-sm lg:text-base text-muted-foreground leading-relaxed">
               Les présentes Conditions Générales de Vente (CGV) {"s'"}appliquent
               exclusivement aux prestations de services conclues à des fins
@@ -86,7 +86,7 @@ export default function CGVPage() {
             <Link
               key={s.id}
               href={`#${s.id}`}
-              className="text-sm font-medium px-3 py-1.5 border border-border text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200"
+              className="text-sm font-medium px-3 py-1.5 border border-border rounded-sm text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200"
             >
               {s.label}
             </Link>
@@ -1241,7 +1241,7 @@ function SectionTitle({
   return (
     <div className="relative pb-2">
       <h2 className="text-xl lg:text-2xl font-semibold text-foreground flex items-center gap-3">
-        <span className="text-xs lg:text-sm font-mono font-medium text-primary bg-primary/10 border border-primary/20 px-2 py-0.5">
+        <span className="text-xs lg:text-sm font-mono font-medium text-primary bg-primary/10 border border-primary/20 rounded-sm px-2 py-0.5">
           Art. {index}
         </span>
         {children}

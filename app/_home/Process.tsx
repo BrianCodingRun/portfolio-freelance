@@ -68,7 +68,7 @@ export default function Process() {
           return (
             <article
               key={step.number}
-              className="group flex min-h-64 flex-col border border-border p-6 transition-colors duration-300 hover:border-primary/50 sm:p-8"
+              className="group flex min-h-64 flex-col border border-border rounded-sm p-6 transition-colors duration-300 hover:border-primary/50 sm:p-8"
             >
               <div className="mb-5 sm:mb-10 flex items-start justify-between">
                 <span className="text-xs font-medium tracking-[0.2em] text-primary">
@@ -106,7 +106,7 @@ export default function Process() {
 
         <Link
           href="/contact"
-          className="inline-flex items-center gap-2 border border-primary px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+          className="inline-flex items-center gap-2 border border-primary rounded-sm px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           Discuter de mon projet
           <ArrowUpRight aria-hidden="true" className="size-4" />

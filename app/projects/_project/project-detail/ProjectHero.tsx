@@ -64,7 +64,7 @@ export function ProjectHero({ project }: Props) {
       </div>
 
       {/* Capture : même cadre que sur la carte du portfolio */}
-      <div className="relative aspect-video w-full max-sm:h-52 md:h-96 overflow-hidden border">
+      <div className="relative aspect-video w-full max-sm:h-52 md:h-96 overflow-hidden border rounded-sm">
         {project.coverImage ? (
           <BrowserFrame {...getBrowserFrameProps(project)} className="h-full">
             <Image

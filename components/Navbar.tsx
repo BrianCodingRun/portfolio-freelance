@@ -1,9 +1,27 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
 import { fade, mobileMenu, slideUp, slideUpSkew } from "@/lib/motion/";
 import Logo from "@/public/assets/nexmyr_logo.svg";
 import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowLeft,
+  ChevronRight,
+  CodeXml,
+  Monitor,
+  ScanSearch,
+  ShieldCheck,
+  type LucideIcon,
+} from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -16,18 +34,62 @@ import {
 import SquareEffect from "./SquareEffect";
 import { ToggleTheme } from "./ToggleTheme";
 
+type SubItem = {
+  name: string;
+  description: string;
+  picture: string;
+  href: string;
+  icon: LucideIcon;
+};
+
 type Navlink = {
   name: string;
   href: string;
+  items?: SubItem[];
 };
+
 const navLinks: Navlink[] = [
   {
     name: "Portfolio",
     href: "/projects",
   },
   {
-    name: "Tarifs",
+    name: "Prestations",
     href: "/pricings",
+    items: [
+      {
+        name: "Audit sites web",
+        description:
+          "Soumets l'adresse de ton site. Je prendrai le temps de l'analyser personnellement.",
+        picture: "/images/pricings/sites-web.webp",
+        href: "/audit",
+        icon: ScanSearch,
+      },
+      {
+        name: "Sites web",
+        description: "Présentez votre entreprise, développez votre visibilité.",
+        picture: "/images/pricings/sites-web.webp",
+        href: "/pricings/sites-web",
+        icon: Monitor,
+      },
+      {
+        name: "Applications",
+        description:
+          "Des solutions métier pour répondre aux besoins spécifiques de votre entreprise.",
+        picture: "/images/pricings/applications.webp",
+        href: "/pricings/applications",
+        icon: CodeXml,
+      },
+      {
+        name: "Maintenance",
+        // TODO : adapter la description et l'image (copie d'« Applications »)
+        description:
+          "Mises à jour, sécurité et évolutions pour garder votre site performant.",
+        picture: "/images/pricings/maintenance.webp",
+        href: "/pricings/maintenance",
+        icon: ShieldCheck,
+      },
+    ],
   },
   {
     name: "Qui suis-je",
@@ -39,16 +101,62 @@ const navLinks: Navlink[] = [
   },
 ];
 
+const panelVariants = {
+  enter: (dir: number) => ({ x: dir * 40, opacity: 0 }),
+  center: { x: 0, opacity: 1 },
+  exit: (dir: number) => ({ x: dir * -40, opacity: 0 }),
+};
+
+const socials = [
+  {
+    name: "Twitter",
+    Icon: FaXTwitter,
+    href: "https://x.com/nexmyr_officiel",
+  },
+  {
+    name: "Instagram",
+    Icon: FaInstagram,
+    href: "https://www.instagram.com/nexmyr_officiel",
+  },
+  {
+    name: "Github",
+    Icon: FaGithub,
+    href: "https://github.com/BrianCodingRun",
+  },
+  {
+    name: "Linkedin",
+    Icon: FaLinkedinIn,
+    href: "https://www.linkedin.com/company/nexmyr",
+  },
+];
+
 export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
   const [isOpen, setIsOpen] = useState(false);
+  const [activePanel, setActivePanel] = useState<string | null>(null);
+  // 1 = on avance vers le sous-panneau, -1 = on revient en arrière
+  const [direction, setDirection] = useState<1 | -1>(1);
   const pathname = usePathname();
 
   const toggleMenu = () => {
-    setIsOpen(!isOpen);
+    setIsOpen((prev) => !prev);
+    setActivePanel(null);
+    setDirection(1);
   };
 
+  const openPanel = (name: string) => {
+    setDirection(1);
+    setActivePanel(name);
+  };
+
+  const closePanel = () => {
+    setDirection(-1);
+    setActivePanel(null);
+  };
+
+  const activeLink = navLinks.find((link) => link.name === activePanel);
+
   return (
-    <nav className="flex items-center justify-between h-20">
+    <NavigationMenu className="flex items-center justify-between max-w-full h-20">
       <div className="flex items-center shrink-0">
         <Link
           href="/"
@@ -63,65 +171,100 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
           />
         </Link>
       </div>
-      <div className="hidden md:flex gap-4">
-        {navLinks &&
-          navLinks.map((link: Navlink, index: number) => (
-            <Link
-              key={index}
-              href={link.href}
-              className={`${
-                pathname === link.href
-                  ? "text-primary font-bold"
-                  : "font-medium"
-              } ${isScrolled && "scale-[0.90]"} transition-transform duration-100 text-lg hover:text-primary hover:underline underline-offset-4`}
-              prefetch={false}
-            >
-              {link.name}
-            </Link>
-          ))}
-      </div>
-      <div className="hidden md:flex items-center gap-4">
-        <ToggleTheme />
-        {[
-          {
-            name: "Twitter",
-            icon: <FaXTwitter className="w-5 h-5" />,
-            href: "https://x.com/nexmyr_officiel",
-          },
-          {
-            name: "Instagram",
-            icon: <FaInstagram className="w-5 h-5" />,
-            href: "https://www.instagram.com/nexmyr_officiel",
-          },
-          {
-            name: "Github",
-            icon: <FaGithub className="w-5 h-5" />,
-            href: "https://github.com/BrianCodingRun",
-          },
-          {
-            name: "Linkedin",
-            icon: <FaLinkedinIn className="w-5 h-5" />,
-            href: "https://www.linkedin.com/company/nexmyr",
-          },
-        ].map((item, index) => (
-          <Link
-            key={index}
-            href={item.href}
-            target="_blank"
-            aria-label={`Lien vers mon profil ${item.name}`}
-            className="text-muted-foreground transition-all hover:-translate-y-0.5 hover:text-primary"
-          >
-            {item.icon}
-          </Link>
+
+      {/* NAVIGATION DESKTOP */}
+      <NavigationMenuList className="hidden md:flex">
+        {navLinks.map((link) => (
+          <NavigationMenuItem key={link.href}>
+            {link.items ? (
+              <>
+                <NavigationMenuTrigger>{link.name}</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <ul className="grid w-172 grid-cols-2 gap-3 p-3">
+                    {link.items.map((item, index) => (
+                      <li key={item.href}>
+                        <NavigationMenuLink
+                          render={
+                            <Link
+                              href={item.href}
+                              className="group relative isolate flex h-56 flex-col justify-between overflow-hidden rounded-sm border p-4 focus-visible:ring-2 focus-visible:ring-primary"
+                            >
+                              {/* Image de fond + voile sombre pour la lisibilité */}
+                              <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[55%] overflow-hidden"
+                              >
+                                <Image
+                                  src={item.picture}
+                                  alt=""
+                                  fill
+                                  sizes="(max-width: 767px) 100vw, 33vw"
+                                  className="
+                                    object-cover object-center
+                                    grayscale sepia
+                                    opacity-50
+                                    transition-transform duration-300
+                                    group-hover:scale-105
+                                  "
+                                />
+
+                                {/* Fondu progressif vers la couleur de la carte */}
+                                <div
+                                  className="
+                                    absolute inset-0
+                                    bg-linear-to-b
+                                    from-card/45
+                                    via-card/65
+                                    to-card
+                                  "
+                                />
+                              </div>
+
+                              <div className="w-full flex items-start justify-between">
+                                <span className="text-sm text-primary">
+                                  {String(index + 1).padStart(2, "0")}
+                                </span>
+                                <item.icon className="h-8 w-8 text-primary" />
+                              </div>
+
+                              <div className="space-y-1.5 pb-4">
+                                <p className="text-xl font-semibold">
+                                  {item.name}
+                                </p>
+                                <p className="line-clamp-3 text-sm text-muted-foreground">
+                                  {item.description}
+                                </p>
+                              </div>
+                            </Link>
+                          }
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                </NavigationMenuContent>
+              </>
+            ) : (
+              <NavigationMenuLink
+                render={<Link href={link.href}>{link.name}</Link>}
+              />
+            )}
+          </NavigationMenuItem>
         ))}
+      </NavigationMenuList>
+
+      {/* SWITCH THEME */}
+      <div className="hidden md:block">
+        <ToggleTheme />
       </div>
+
+      {/* BOUTON MENU MOBILE */}
       <div className="md:hidden flex items-center">
-        {/* Theme Dark/Light mode */}
         <ToggleTheme />
         <Button
           onClick={toggleMenu}
           variant="link"
-          className="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
+          aria-expanded={isOpen}
+          className="inline-flex p-0 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
         >
           <span className="sr-only">Open main menu</span>
 
@@ -132,6 +275,8 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
           </div>
         </Button>
       </div>
+
+      {/* MENU MOBILE */}
       <AnimatePresence mode="wait">
         {isOpen && (
           <motion.div
@@ -139,45 +284,166 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
             initial="closed"
             animate="open"
             exit="closed"
-            className="md:hidden z-50 fixed top-0 right-0 bottom-0 left-0 w-full min-h-svh flex flex-col justify-between bg-background py-6 px-4 overflow-hidden"
+            className="md:hidden z-50 fixed inset-0 w-full min-h-svh flex flex-col justify-between bg-background py-6 px-4 overflow-hidden"
           >
-            <motion.div variants={fade} className="flex justify-between">
+            <motion.div
+              variants={fade}
+              className="flex items-center justify-between"
+            >
               <Link
                 href="/"
                 aria-label="retour vers la page d'accueil"
                 prefetch={false}
+                onClick={toggleMenu}
               >
                 <Logo className="w-12 h-12 md:w-16 md:h-16" />
               </Link>
-              {/* Theme Dark/Light mode */}
               <ToggleTheme />
             </motion.div>
-            <div className="space-y-6 mb-6">
-              {navLinks &&
-                navLinks.map((link: Navlink, index: number) => (
-                  <div key={index} className="overflow-y-hidden">
-                    <motion.div
-                      variants={slideUpSkew}
-                      initial="closed"
-                      animate="open"
-                      exit="closed"
-                      style={{ transformOrigin: "left bottom" }}
+
+            {/* PANNEAUX : menu principal <-> sous-liens */}
+            <div className="my-6 pb-6 overflow-x-hidden overflow-y-auto">
+              <AnimatePresence mode="wait" initial={false} custom={direction}>
+                {!activeLink ? (
+                  <motion.div
+                    key="main-panel"
+                    custom={direction}
+                    variants={panelVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                    className="space-y-6"
+                  >
+                    {navLinks.map((link) => (
+                      <div key={link.href} className="overflow-y-hidden">
+                        <motion.div
+                          variants={slideUpSkew}
+                          initial="closed"
+                          animate="open"
+                          exit="closed"
+                          style={{ transformOrigin: "left bottom" }}
+                        >
+                          {link.items ? (
+                            <button
+                              type="button"
+                              onClick={() => openPanel(link.name)}
+                              className={`${
+                                pathname.startsWith(link.href)
+                                  ? "text-primary"
+                                  : ""
+                              } flex w-full items-center justify-between text-left text-5xl font-semibold transition-colors focus:underline`}
+                            >
+                              {link.name}
+                              <ChevronRight className="h-8 w-8 shrink-0 text-muted-foreground" />
+                            </button>
+                          ) : (
+                            <Link
+                              href={link.href}
+                              onClick={toggleMenu}
+                              className={`${
+                                pathname === link.href ? "text-primary" : ""
+                              } text-5xl transition-colors block font-semibold focus:underline`}
+                            >
+                              {link.name}
+                            </Link>
+                          )}
+                        </motion.div>
+                      </div>
+                    ))}
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key={`panel-${activeLink.name}`}
+                    custom={direction}
+                    variants={panelVariants}
+                    initial="enter"
+                    animate="center"
+                    exit="exit"
+                    transition={{ duration: 0.25, ease: "easeInOut" }}
+                  >
+                    <Button
+                      variant="link"
+                      type="button"
+                      onClick={closePanel}
+                      className="px-0 flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground focus:underline"
                     >
-                      <Link
-                        key={index}
-                        href={link.href}
-                        onClick={toggleMenu}
-                        className={`${
-                          pathname === link.href ? "text-primary" : ""
-                        } text-6xl transition-colors block font-semibold focus:underline`}
-                      >
-                        {link.name}
-                      </Link>
-                    </motion.div>
-                  </div>
-                ))}
+                      <ArrowLeft className="h-4 w-4" />
+                      Retour
+                    </Button>
+
+                    <ul className="mt-6 flex flex-col gap-3">
+                      {activeLink.items?.map((item, index) => (
+                        <li key={item.href}>
+                          <Link
+                            href={item.href}
+                            onClick={toggleMenu}
+                            className="group relative isolate flex h-40 flex-col justify-between overflow-hidden rounded-sm border border-white/10 p-4 focus-visible:ring-2 focus-visible:ring-primary"
+                          >
+                            {/* Image de fond + voile sombre */}
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-16 overflow-hidden"
+                            >
+                              <Image
+                                src={item.picture}
+                                alt=""
+                                fill
+                                sizes="(max-width: 767px) 100vw, 33vw"
+                                className="
+                                  object-cover object-center
+                                  grayscale sepia
+                                  opacity-50
+                                  transition-transform duration-300
+                                  group-hover:scale-105
+                                "
+                              />
+
+                              {/* Fondu progressif vers la couleur de la carte */}
+                              <div
+                                className="
+                                  absolute inset-0
+                                  bg-linear-to-b
+                                  from-card/85
+                                  via-card/25
+                                  to-card
+                                "
+                              />
+                            </div>
+
+                            <div className="flex items-start justify-between">
+                              <span className="text-sm text-primary">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <item.icon className="h-4 w-4 text-muted-foreground" />
+                            </div>
+
+                            <div className="space-y-1">
+                              <p className="text-lg font-semibold">
+                                {item.name}
+                              </p>
+                              <p className="line-clamp-2 text-sm text-muted-foreground">
+                                {item.description}
+                              </p>
+                            </div>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link
+                      href={activeLink.href}
+                      onClick={toggleMenu}
+                      className="mt-4 block text-sm text-muted-foreground underline-offset-4 hover:underline"
+                    >
+                      Voir toutes les prestations
+                    </Link>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-            {/* LINK SOCIALS MEDIA */}
+
+            {/* RÉSEAUX SOCIAUX MOBILE */}
             <div className="overflow-y-hidden flex items-center justify-between">
               <motion.div
                 variants={slideUp}
@@ -186,36 +452,16 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                 exit="closed"
                 className="flex items-center gap-2"
               >
-                {[
-                  {
-                    name: "Twitter",
-                    icon: <FaXTwitter className="w-4 h-4" />,
-                    href: "https://x.com/nexmyr_officiel",
-                  },
-                  {
-                    name: "Instagram",
-                    icon: <FaInstagram className="w-4 h-4" />,
-                    href: "https://www.instagram.com/nexmyr_officiel",
-                  },
-                  {
-                    name: "Github",
-                    icon: <FaGithub className="w-4 h-4" />,
-                    href: "https://github.com/BrianCodingRun",
-                  },
-                  {
-                    name: "Linkedin",
-                    icon: <FaLinkedinIn className="w-4 h-4" />,
-                    href: "https://www.linkedin.com/company/nexmyr",
-                  },
-                ].map((item, index) => (
+                {socials.map(({ name, Icon, href }) => (
                   <Link
-                    key={index}
-                    href={item.href}
+                    key={name}
+                    href={href}
                     target="_blank"
-                    aria-label={`Lien vers mon profil ${item.name}`}
+                    rel="noopener noreferrer"
+                    aria-label={`Lien vers mon profil ${name}`}
                     className="text-muted-foreground transition-all hover:-translate-y-0.5 hover:text-primary"
                   >
-                    {item.icon}
+                    <Icon className="w-4 h-4" />
                   </Link>
                 ))}
               </motion.div>
@@ -234,16 +480,17 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                 </Button>
               </motion.div>
             </div>
-            <div className="absolute -z-30 -right-32 -bottom-32 w-52 rotate-32">
-              <div className="grid grid-cols-3 justify-between">
-                <SquareEffect />
-                <SquareEffect />
-                <SquareEffect />
+
+            <div className="absolute -z-30 -right-44 -bottom-36 -rotate-44 w-124 overflow-y-hidden">
+              <div className="space-y-1">
+                <SquareEffect size="small" />
+                <SquareEffect size="small" />
+                <SquareEffect size="small" />
               </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </nav>
+    </NavigationMenu>
   );
 }

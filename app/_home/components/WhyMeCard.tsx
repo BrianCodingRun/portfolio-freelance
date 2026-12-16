@@ -1,26 +1,4 @@
-import type { WhyMeItem, WhyMeVisualId } from "@/app/data/whyMeData";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { cn } from "@/lib/utils";
-import type { ReactNode } from "react";
-import {
-  ChartVisual,
-  CodeVisual,
-  MapVisual,
-  StepsVisual,
-} from "./WhyMeVisuals";
-
-const visuals: Record<WhyMeVisualId, ReactNode> = {
-  map: <MapVisual />,
-  steps: <StepsVisual />,
-  code: <CodeVisual />,
-  chart: <ChartVisual />,
-};
+import type { WhyMeItem } from "@/app/data/whyMeData";
 
 export default function WhyMeCard({
   item,
@@ -32,48 +10,22 @@ export default function WhyMeCard({
   const Icon = item.icon;
 
   return (
-    <Card
-      className={cn(
-        "group relative h-full overflow-hidden border-2 ring-0 shadow-[6px_6px_0_0_var(--color-primary)]",
-        "transition-all duration-200 hover:translate-x-0.75 hover:translate-y-0.75 hover:shadow-[3px_3px_0_0_var(--color-primary)]",
-        item.featured
-          ? "border-4 border-primary shadow-[6px_6px_0_0_var(--color-foreground)]"
-          : "border-primary/40 hover:border-primary",
-        "items-center text-center sm:items-start sm:text-left",
-      )}
-    >
-      <CardHeader className="flex flex-col items-center space-y-3 sm:items-start">
-        <span
-          className={cn(
-            "grid size-11 place-items-center border-2",
-            item.featured
-              ? "border-primary-foreground/60"
-              : "border-primary/40 bg-primary/10",
-          )}
-        >
-          <Icon
-            className={cn("size-6", !item.featured && "text-primary")}
-            aria-hidden="true"
-          />
+    <article className="flex h-full flex-col rounded-sm border border-border bg-secondary/50 p-6 transition-colors hover:bg-secondary/80 md:p-8">
+      {/* Numéro + icône */}
+      <div className="flex items-start justify-between">
+        <span className="rounded-md border border-border bg-secondary px-2.5 py-1 font-mono text-xs font-semibold text-muted-foreground">
+          {String(index + 1).padStart(2, "0")}
         </span>
-        <CardTitle className={cn(item.featured ? "text-3xl" : "text-2xl")}>
-          {item.title}
-        </CardTitle>
-      </CardHeader>
+        <Icon className="size-6 text-muted-foreground" aria-hidden="true" />
+      </div>
 
-      <CardContent className="flex flex-1 flex-col max-sm:items-center">
-        <CardDescription className={cn("text-lg leading-relaxed")}>
-          {item.description}
-        </CardDescription>
-        <div
-          className={cn(
-            "mt-auto pt-6",
-            item.visual === "map" && "flex flex-1 flex-col",
-          )}
-        >
-          {item.visual && visuals[item.visual]}
-        </div>
-      </CardContent>
-    </Card>
+      {/* Titre + description */}
+      <h3 className="mt-6 text-balance text-xl font-semibold tracking-tight md:text-2xl">
+        {item.title}
+      </h3>
+      <p className="mt-3 leading-relaxed text-muted-foreground">
+        {item.description}
+      </p>
+    </article>
   );
 }
