@@ -30,7 +30,7 @@ export function EmailLayout({ preview, children }: EmailLayoutProps) {
           {/* En-tête */}
           <Section style={styles.header}>
             <Img
-              src="http://localhost:3000/assets/nexmyr_logo.png"
+              src="https://nexmyr.com/assets/nexmyr_logo.png"
               alt="Nexmyr"
               width="64"
               height="64"
