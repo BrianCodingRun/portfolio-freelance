@@ -44,6 +44,14 @@ export const metadata: Metadata = {
       "Nexmyr - Créateur de sites web sur-mesure et d'applications à La Réunion",
   },
 
+  keywords: [
+    "creation sites web reunion",
+    "creation applications reunion",
+    "developpeur web freelance reunion",
+    "refonte site web reunion",
+    "maintenance et suivi site web et application",
+  ],
+
   alternates: {
     canonical: "/",
   },

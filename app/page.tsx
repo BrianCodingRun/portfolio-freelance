@@ -15,7 +15,7 @@ import InfiniteMarquee from "./_home/components/InfiniteMarquee";
 
 export const metadata: Metadata = buildMetadata({
   description:
-    "Création de sites internet performants, applications web et solutions sur mesure pour les PME et indépendants.",
+    "Création de sites vitrine, boutique en ligne, applications web et logiciel métier pour les PME et indépendants.",
   path: "/",
 });
 
