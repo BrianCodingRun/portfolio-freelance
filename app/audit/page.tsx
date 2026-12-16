@@ -6,10 +6,6 @@ export const metadata: Metadata = {
   title: "Demander un audit de site web | Nexmyr",
   description:
     "Demande un audit manuel de ton site web. Je prends le temps d'examiner ses performances, son SEO et son expérience utilisateur, puis je te partage mes recommandations sous 48 heures ouvrées.",
-  robots: {
-    index: false,
-    follow: false,
-  },
 };
 
 interface AuditPageProps {
