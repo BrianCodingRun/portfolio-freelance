@@ -86,7 +86,7 @@ export default function AuditWebsiteComponent() {
           </ul>
 
           {/* CARTE D'AUDIT */}
-          <div className="relative mx-auto mt-12 w-full max-w-2xl text-left">
+          <div className="relative mx-auto mt-12 max-sm:w-11/12 md:w-full max-w-2xl text-left">
             {/* Halo décoratif */}
             <div
               aria-hidden="true"
