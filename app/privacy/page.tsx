@@ -83,7 +83,7 @@ export default function PrivacyPage() {
 
         <Block title="Me contacter par e-mail">
           <p>
-            Ce site ne comporte aucun formulaire : le bouton de contact ouvre
+            Pour une prise de contact directe, le bouton de contact ouvre
             simplement votre messagerie (lien « mailto »), et rien n&apos;est
             transmis à ce site. Si vous m&apos;écrivez, je reçois votre adresse
             e-mail et le contenu de votre message dans ma boîte de réception,
@@ -164,6 +164,45 @@ export default function PrivacyPage() {
               pendant une durée de 14 jours avant d&apos;être automatiquement
               supprimés.
             </strong>
+          </p>
+        </Block>
+
+        <Block title="Demande d'audit de site web">
+          <p>
+            Lorsque vous soumettez le formulaire d&apos;audit gratuit, vous me
+            transmettez uniquement l&apos;adresse URL de votre site web et votre
+            adresse e-mail. Ces informations ne sont enregistrées dans aucune
+            base de données : elles sont uniquement transmises par e-mail.
+            L&apos;envoi de la confirmation automatique est géré via la
+            plateforme française{" "}
+            <Link
+              href="https://brevo.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              <strong>Brevo</strong>
+            </Link>{" "}
+            couplée à mon serveur de messagerie{" "}
+            <Link
+              href="https://hostinger.fr"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              <strong>Hostinger</strong>
+            </Link>
+            , où je reçois votre demande pour réaliser et vous envoyer mon
+            analyse.
+          </p>
+          <p>
+            <strong>Finalité :</strong> réaliser un audit personnalisé de votre
+            site web, confirmer la prise en compte de votre demande et vous
+            envoyer mes recommandations sous 48 heures ouvrées. <br />
+            <strong>Base légale :</strong> l&apos;exécution de mesures
+            précontractuelles prises à votre demande. <br />
+            <strong>Durée de conservation :</strong> 2 ans dans ma messagerie
+            après le dernier échange.
           </p>
         </Block>
 

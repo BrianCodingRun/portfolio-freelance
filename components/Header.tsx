@@ -24,7 +24,7 @@ export const Header = () => {
   }, []);
   return (
     <header
-      className={`${isScrolled ? "backdrop-blur-sm bg-background/80" : "bg-background"}`}
+      className={`border-b border-border ${isScrolled ? "backdrop-blur-sm bg-background/80" : "bg-background"}`}
     >
       <Section>
         <Navbar isScrolled={isScrolled} />

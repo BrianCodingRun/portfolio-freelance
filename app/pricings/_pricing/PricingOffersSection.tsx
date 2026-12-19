@@ -48,10 +48,6 @@ export default function PricingOffersSection({
           <PricingCard key={String(offer._id)} pricing={offer} />
         ))}
       </div>
-
-      <p className="mt-8 md:text-center text-sm text-muted-foreground">
-        * TVA non applicable — art. 293 B du CGI.
-      </p>
     </Section>
   );
 }

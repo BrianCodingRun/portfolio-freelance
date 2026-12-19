@@ -1,4 +1,6 @@
 import Section from "@/components/Section";
+import Subtitle from "@/components/Subtitle";
+import Title from "@/components/Title";
 import type { FormulaPricing, Pricing } from "@/types/pricing";
 import { ArrowUpRight, Code2, Monitor, ShieldCheck } from "lucide-react";
 import Image from "next/image";
@@ -81,15 +83,18 @@ export default function PricingCategories({
           Mes expertises
         </p>
 
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+        <Title
+          level={2}
+          className="text-3xl tracking-tight sm:text-4xl lg:text-5xl text-neutral-800 dark:text-zinc-200"
+        >
           Une solution pour{" "}
           <span className="text-primary">chaque ambition.</span>
-        </h2>
+        </Title>
 
-        <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <Subtitle className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           Chaque projet est unique. Découvrez mes prestations et choisissez
           celle qui correspond à vos objectifs.
-        </p>
+        </Subtitle>
       </div>
 
       {/* Cartes de catégories */}
@@ -170,12 +175,14 @@ export default function PricingCategories({
                 <div className="mt-4 sm:mt-8 border-t border-border pt-6">
                   {startingPrice !== null ? (
                     <>
-                      <p className="text-xs text-muted-foreground">Dès</p>
+                      <p className="text-xs text-muted-foreground">
+                        A partir de
+                      </p>
 
-                      <h4 className="text-3xl font-semibold tracking-tight text-foreground">
+                      <h4 className="text-3xl font-semibold font-mono tracking-tight text-foreground">
                         {formatPrice(startingPrice)} €
                         <span className="ml-2 text-sm font-normal text-muted-foreground">
-                          HT*{category.unit}
+                          {category.unit}
                         </span>
                       </h4>
                     </>
@@ -200,10 +207,6 @@ export default function PricingCategories({
           );
         })}
       </div>
-
-      <p className="mt-6 text-center text-xs text-muted-foreground">
-        * TVA non applicable — art. 293 B du CGI.
-      </p>
     </Section>
   );
 }

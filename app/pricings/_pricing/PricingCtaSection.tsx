@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
+import Section from "@/components/Section";
 import { buttonVariants } from "@/components/ui/button";
 import type { PricingCtaConfig } from "@/lib/pricings/categories";
 import { cn } from "@/lib/utils";
@@ -11,9 +12,9 @@ type PricingCtaSectionProps = {
 
 export default function PricingCtaSection({ cta }: PricingCtaSectionProps) {
   return (
-    <section
+    <Section
       aria-labelledby="pricing-cta-title"
-      className="mx-auto my-6 w-full max-w-4xl space-y-4 border bg-card p-4 text-center md:my-12 md:p-8"
+      className="mx-auto my-6 w-11/12 md:w-full max-w-4xl space-y-4 border bg-card rounded-sm p-4 text-center md:my-12 md:p-8"
     >
       <span className="block text-xs uppercase">{cta.eyebrow}</span>
 
@@ -32,6 +33,6 @@ export default function PricingCtaSection({ cta }: PricingCtaSectionProps) {
         {cta.buttonLabel}
         <ArrowUpRight aria-hidden="true" className="size-5" />
       </Link>
-    </section>
+    </Section>
   );
 }

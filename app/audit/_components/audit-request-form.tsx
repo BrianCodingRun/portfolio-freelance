@@ -332,6 +332,19 @@ export default function AuditRequestForm({
             </p>
           </div>
         </form>
+        <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
+          Tes informations (URL de ton site et adresse e-mail) sont utilisées
+          uniquement pour réaliser ton audit gratuit et te recontacter. Elles
+          sont conservées 3 ans maximum. Pour en savoir plus ou exercer tes
+          droits, consulte la{" "}
+          <Link
+            href="/privacy"
+            className="underline underline-offset-4 transition-colors hover:text-foreground"
+          >
+            politique de confidentialité
+          </Link>
+          .
+        </p>
 
         {/* RETOUR */}
         <Link

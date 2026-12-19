@@ -24,7 +24,7 @@ export default function BreadcrumbPricing({ config }: PricingDetailHeroProps) {
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>
-            <BreadcrumbLink href="/pricings">Tarifs</BreadcrumbLink>
+            <BreadcrumbLink href="/pricings">Prestations</BreadcrumbLink>
           </BreadcrumbItem>
           <BreadcrumbSeparator />
           <BreadcrumbItem>

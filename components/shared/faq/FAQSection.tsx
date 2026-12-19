@@ -1,5 +1,6 @@
 import type { FAQItem } from "@/lib/faq";
 
+import Column from "@/components/Column";
 import Section from "@/components/Section";
 import Subtitle from "@/components/Subtitle";
 import Title from "@/components/Title";
@@ -26,20 +27,22 @@ export default function FAQSection({
 
   return (
     <Section>
-      <div>
-        <div className="mx-auto max-w-2xl space-y-3 md:space-y-5 md:text-center">
-          <p className="text-xs md:text-sm font-medium uppercase tracking-[0.2em] text-primary">
-            Questions fréquentes
-          </p>
+      <Column>
+        <div className="text-center md:mb-10">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <span className="max-sm:text-xs 2xl:text-lg text-base text-primary uppercase tracking-widest font-semibold">
+              Questions fréquentes
+            </span>
+          </div>
 
           <Title
             level={2}
-            className="text-3xl text-foreground font-semibold tracking-tight md:text-5xl"
+            className="max-sm:text-3xl 2xl:text-3xl text-5xl text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight max-w-xl mx-auto"
           >
             Des réponses à vos <span className="text-primary">questions.</span>
           </Title>
 
-          <Subtitle className="md:mx-auto py-0 max-w-xs md:max-w-lg text-muted-foreground not-italic">
+          <Subtitle className="max-sm:text-base 2xl:text-xl text-xl leading-relaxed sm:max-w-lg sm:mx-auto">
             {description}
           </Subtitle>
         </div>
@@ -71,7 +74,7 @@ export default function FAQSection({
             </AccordionItem>
           ))}
         </Accordion>
-      </div>
+      </Column>
     </Section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useAnalyticsConsent } from "@/hooks/useAnalyticsConsent";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -15,6 +16,7 @@ const COLLECTED = [
 export function ConsentBanner() {
   const { consent, accept, refuse } = useAnalyticsConsent();
   const [showBanner, setShowBanner] = useState(false);
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     if (consent !== "pending") return;
@@ -44,21 +46,38 @@ export function ConsentBanner() {
           Mesure d&apos;audience du site
         </p>
 
-        <p
-          id="consent-desc"
-          className="text-base font-light leading-relaxed text-secondary-foreground"
-        >
-          Je mesure la fréquentation de ce site pour l&apos;améliorer. Votre
-          adresse IP n&apos;est jamais enregistrée : elle sert uniquement à
-          déterminer votre pays, puis elle est écartée. <br /> Les statistiques
-          sont conservées 13 mois et ne sont partagées avec aucun tiers. Vous
-          pouvez changer d&apos;avis à tout moment avec l&apos;icône en bas à
-          gauche. <br />
-          <Link href="/privacy" className="underline underline-offset-4">
-            En savoir plus
-          </Link>
-        </p>
-
+        {isMobile ? (
+          <p
+            id="consent-desc"
+            className="text-base font-light leading-relaxed text-secondary-foreground"
+          >
+            Je mesure la fréquentation de ce site pour l&apos;améliorer. Votre
+            adresse IP n&apos;est jamais enregistrée : elle sert uniquement à
+            déterminer votre pays, puis elle est écartée. <br /> Les
+            statistiques sont conservées 13 mois et ne sont partagées avec aucun
+            tiers. <br /> <br /> Vous pouvez changer d&apos;avis à tout moment
+            en vous dirigeant directement dans le bas de page du site via le
+            lien <strong>"Gérer mes cookies"</strong>. <br />
+            <Link href="/privacy" className="underline underline-offset-4">
+              En savoir plus
+            </Link>
+          </p>
+        ) : (
+          <p
+            id="consent-desc"
+            className="text-base font-light leading-relaxed text-secondary-foreground"
+          >
+            Je mesure la fréquentation de ce site pour l&apos;améliorer. Votre
+            adresse IP n&apos;est jamais enregistrée : elle sert uniquement à
+            déterminer votre pays, puis elle est écartée. <br /> Les
+            statistiques sont conservées 13 mois et ne sont partagées avec aucun
+            tiers. Vous pouvez changer d&apos;avis à tout moment avec
+            l&apos;icône en bas à gauche. <br />
+            <Link href="/privacy" className="underline underline-offset-4">
+              En savoir plus
+            </Link>
+          </p>
+        )}
         <ul
           aria-label="Données mesurées"
           className="mt-1 flex flex-wrap gap-1.5"

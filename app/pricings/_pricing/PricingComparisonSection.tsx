@@ -4,6 +4,7 @@ import type {
   PricingComparisonValue,
 } from "@/lib/pricings/categories";
 import { Check, X } from "lucide-react";
+import PricingComparisonMobile from "./PricingComparisonMobile";
 
 type PricingComparisonSectionProps = {
   comparison: PricingComparisonConfig;
@@ -29,7 +30,7 @@ export default function PricingComparisonSection({
 }: PricingComparisonSectionProps) {
   return (
     <Section className="py-12 md:py-16">
-      <div className="container mx-auto md:px-5">
+      <div className="container mx-auto md:px-5 space-y-6">
         <div className="mb-12 space-y-5 md:mb-16">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
             {comparison.eyebrow}
@@ -44,7 +45,10 @@ export default function PricingComparisonSection({
           </p>
         </div>
 
-        <div className="w-full overflow-x-auto">
+        {/* Vue Mobile : Onglets + Carte dynamique */}
+        <PricingComparisonMobile comparison={comparison} />
+
+        <div className="hidden md:block w-full overflow-x-auto">
           <table className="w-full min-w-170 border-collapse">
             <thead>
               <tr className="border-b border-border">
@@ -87,11 +91,11 @@ export default function PricingComparisonSection({
             </tbody>
           </table>
         </div>
-
-        <p className="mt-4 text-xs text-muted-foreground md:hidden">
-          Faites glisser le tableau horizontalement pour voir toutes les
-          formules.
-        </p>
+        {comparison.footnote && (
+          <p className="mt-4 text-xs text-center leading-relaxed text-muted-foreground">
+            {comparison.footnote}
+          </p>
+        )}
       </div>
     </Section>
   );

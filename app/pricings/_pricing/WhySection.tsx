@@ -1,4 +1,6 @@
 import Section from "@/components/Section";
+import Subtitle from "@/components/Subtitle";
+import Title from "@/components/Title";
 import { Blocks, Handshake, ScanEye, UserRound } from "lucide-react";
 
 const benefits = [
@@ -37,24 +39,25 @@ export default function WhySection() {
     <Section aria-labelledby="why-nexmyr-title" className="py-8 md:py-16">
       <div className="space-y-12">
         {/* Introduction */}
-        <div className="space-y-6">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-primary">
+        <div className="mb-12 max-w-3xl">
+          <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
             Pourquoi Nexmyr ?
           </p>
 
-          <h2
+          <Title
+            level={2}
             id="why-nexmyr-title"
-            className="max-w-xs sm:max-w-4xl text-3xl font-semibold leading-tight tracking-tight text-foreground md:text-5xl"
+            className="text-3xl tracking-tight sm:text-4xl lg:text-5xl text-neutral-800 dark:text-zinc-200"
           >
             Plus qu&apos;un site web,{" "}
             <span className="text-primary">un véritable accompagnement.</span>
-          </h2>
+          </Title>
 
-          <p className="max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
+          <Subtitle className="max-w-3xl text-base leading-relaxed text-muted-foreground md:text-lg">
             Un projet digital ne se résume pas à quelques lignes de code. Je
             privilégie l&apos;écoute, la transparence et des solutions pensées
             pour répondre à vos besoins réels.
-          </p>
+          </Subtitle>
         </div>
 
         {/* Engagements */}

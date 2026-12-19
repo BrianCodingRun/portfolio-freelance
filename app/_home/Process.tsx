@@ -1,4 +1,7 @@
 import Section from "@/components/Section";
+import Subtitle from "@/components/Subtitle";
+import Title from "@/components/Title";
+import { Separator } from "@/components/ui/separator";
 import {
   ArrowUpRight,
   Check,
@@ -47,18 +50,31 @@ export default function Process() {
   return (
     <Section className="xl:max-w-5xl">
       <div className="mb-12 mx-auto max-w-3xl text-center">
-        <p className="mb-5 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
-          Mon accompagnement
-        </p>
+        <div className="flex items-center justify-center gap-2 mb-4">
+          <Separator
+            orientation="horizontal"
+            className="bg-primary data-horizontal:w-10 data-horizontal:h-0.5"
+          />
+          <span className="max-sm:text-xs 2xl:text-lg text-base text-primary uppercase tracking-widest font-semibold">
+            Mon accompagnement
+          </span>
+          <Separator
+            orientation="horizontal"
+            className="bg-primary data-horizontal:w-10 data-horizontal:h-0.5"
+          />
+        </div>
 
-        <h2 className="mb-6 text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-5xl max-w-xs sm:max-w-none">
+        <Title
+          level={2}
+          className="max-sm:text-3xl 2xl:text-3xl text-5xl text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight md:max-w-lg md:mx-auto"
+        >
           Votre projet, <span className="text-primary">étape par étape.</span>
-        </h2>
+        </Title>
 
-        <p className="mx-auto max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <Subtitle className="max-sm:text-lg 2xl:text-xl text-xl leading-relaxed sm:max-w-lg sm:mx-auto">
           De notre premier échange à la mise en ligne, je vous accompagne avec
           une méthode claire, transparente et adaptée à vos besoins.
-        </p>
+        </Subtitle>
       </div>
 
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2">

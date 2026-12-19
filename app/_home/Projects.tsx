@@ -32,13 +32,13 @@ export default function Projects({ projects }: { projects: Project[] }) {
           {/* TITLE */}
           <Title
             level={2}
-            className="max-sm:text-3xl 2xl:text-3xl text-5xl font-bold text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight max-w-xl mx-auto"
+            className="max-sm:text-3xl 2xl:text-3xl text-5xl text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight max-w-xl mx-auto"
           >
             Une sélection de mes{" "}
             <span className="text-primary">réalisations.</span>
           </Title>
           {/* DESCRIPTION */}
-          <Subtitle className="max-sm:text-lg 2xl:text-xl text-xl leading-relaxed sm:max-w-lg sm:mx-auto">
+          <Subtitle className="max-sm:text-base 2xl:text-xl text-xl leading-relaxed sm:max-w-lg sm:mx-auto">
             Chaque projet répond à un besoin différent, avec la stack la plus
             adaptée — pour un client ou à titre personnel.
           </Subtitle>
@@ -60,10 +60,10 @@ export default function Projects({ projects }: { projects: Project[] }) {
 
         <div className="flex items-center justify-between flex-wrap gap-4 px-5 py-4 border border-border rounded-sm bg-card my-6">
           <div className="space-y-1">
-            <p className="text-xl font-semibold text-neutral-800 dark:text-zinc-200">
+            <p className="text-xl font-medium text-neutral-800 dark:text-zinc-200">
               Chaque projet a son histoire.
             </p>
-            <p className="max-w-xl text-base text-muted-foreground mt-0.5">
+            <p className="max-w-xl text-muted-foreground mt-0.5">
               Contexte, choix techniques, résultats : retrouve le détail complet
               de chaque réalisation sur la page dédiée.
             </p>

@@ -66,10 +66,10 @@ export const skillsData: Skill[] = [
   },
   {
     id: 7,
-    icon: "mysql",
-    title: "MySQL",
+    icon: "postgresql",
+    title: "PostgreSQL",
     description:
-      "Base de données relationnelle pour les projets nécessitant une structure de données stricte.",
+      "Conception de schémas de données stricts et requêtes complexes pour applications backend.",
     years: 3,
     category: "backend",
   },

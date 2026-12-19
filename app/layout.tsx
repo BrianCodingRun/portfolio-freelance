@@ -6,13 +6,19 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Metadata } from "next";
-import { Syne } from "next/font/google";
+import { Outfit, Syne } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 
 const syne = Syne({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-heading",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-default",
   display: "swap",
 });
 
@@ -85,10 +91,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fr"
-      className={`${syne.variable}  ${atkinsonMono.variable} min-h-full antialiased`}
+      className={`${syne.variable} ${outfit.variable} ${atkinsonMono.variable} min-h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-background antialiased font-sans">
+      <body className="min-h-full bg-background antialiased font-default">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TooltipProvider>
             <ClientProviders />

@@ -63,7 +63,7 @@ export default async function Services() {
 
                 <Title
                   level={2}
-                  className="max-sm:text-3xl 2xl:text-3xl text-5xl font-bold text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight sm:max-w-xl mx-auto"
+                  className="max-sm:text-3xl 2xl:text-3xl text-5xl text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight sm:max-w-xl mx-auto"
                 >
                   {section.title}
                 </Title>
@@ -84,15 +84,12 @@ export default async function Services() {
                   <PricingCard key={pricing._id} pricing={pricing} />
                 ))}
               </div>
-              <p className="mt-12 mb-6 text-sm text-muted-foreground text-center">
-                * TVA non applicable — art. 293B du CGI
-              </p>
               <div className="flex items-center justify-between flex-wrap gap-4 px-5 py-4 border border-border bg-card my-6 rounded-sm">
                 <div>
-                  <p className="text-xl font-semibold text-foreground">
+                  <p className="text-xl font-medium text-neutral-800 dark:text-zinc-200">
                     Pas besoin {"d'un"} site web ?
                   </p>
-                  <p className="max-w-2xl text-base text-muted-foreground mt-0.5">
+                  <p className="max-w-2xl text-muted-foreground mt-0.5">
                     Je conçois aussi des applications mobiles et desktop sur
                     mesure, ainsi que des contrats de maintenance pour garder
                     votre projet performant dans la durée.

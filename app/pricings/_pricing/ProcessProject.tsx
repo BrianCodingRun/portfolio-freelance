@@ -9,6 +9,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+import Subtitle from "@/components/Subtitle";
+import Title from "@/components/Title";
+
 const steps = [
   {
     number: "01",
@@ -51,14 +54,17 @@ export default function ProcessProject() {
           Mon accompagnement
         </p>
 
-        <h2 className="mb-6 text-3xl font-semibold leading-tight text-foreground sm:text-4xl lg:text-5xl max-w-xs sm:max-w-none">
+        <Title
+          level={2}
+          className="text-3xl tracking-tight sm:text-4xl lg:text-5xl text-neutral-800 dark:text-zinc-200"
+        >
           Votre projet, <span className="text-primary">étape par étape.</span>
-        </h2>
+        </Title>
 
-        <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        <Subtitle className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
           De notre premier échange à la mise en ligne, je vous accompagne avec
           une méthode claire, transparente et adaptée à vos besoins.
-        </p>
+        </Subtitle>
       </div>
 
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

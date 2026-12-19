@@ -14,6 +14,7 @@ import { buildPricingComparison } from "@/lib/pricings/build-comparison";
 import type { PricingSlug } from "@/lib/pricings/categories";
 import { getPricingsByCategory } from "@/lib/pricings/pricing";
 import type { Metadata } from "next";
+import AuditWebsiteComponent from "../_pricing/AuditWebsiteComponent";
 import BreadcrumbPricing from "../_pricing/BreadcrumbPricing";
 import PricingApplicationTypesSection from "../_pricing/PricingApplicationTypesSection";
 import PricingBenefitsSection from "../_pricing/PricingBenefitsSection";
@@ -107,6 +108,8 @@ export default async function PricingDetailPage({
       <PricingOffersSection offers={offers} />
       {slug === "applications" && <PricingApplicationTypesSection />}
       {comparison && <PricingComparisonSection comparison={comparison} />}
+      <Spacing size="sm" />
+      {slug === "sites-web" && <AuditWebsiteComponent />}
       <Spacing size="sm" />
 
       {/* FAQ spécifique à la catégorie */}

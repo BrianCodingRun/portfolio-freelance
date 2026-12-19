@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export type PricingBenefit = {
   title: string;
   description: string;
@@ -21,6 +23,7 @@ export type PricingComparisonContent = {
   eyebrow: string;
   heading: React.ReactNode;
   description: string;
+  footnote?: React.ReactNode;
 };
 
 export type PricingComparisonConfig = PricingComparisonContent & {
@@ -97,6 +100,19 @@ export const pricingCategories = {
       ),
       description:
         "Comparez les fonctionnalités de mes différentes formules et trouvez celle qui correspond le mieux à votre projet.",
+      footnote: (
+        <>
+          ** Le support technique continu, les mises à jour de sécurité et les
+          sauvegardes sont disponibles via mes{" "}
+          <Link
+            href="/pricings/maintenance"
+            className="underline underline-offset-4 transition-colors hover:text-foreground"
+          >
+            forfaits de maintenance mensuels
+          </Link>{" "}
+          (sans engagement).
+        </>
+      ),
     },
     cta: {
       eyebrow: "Passons à l'action",

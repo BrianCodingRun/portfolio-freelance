@@ -30,11 +30,11 @@ export default function AboutMe({ profile }: { profile: UserType | null }) {
             {/* Titre accrocheur */}
             <Title
               level={2}
-              className="max-sm:text-3xl 2xl:text-3xl text-5xl font-bold text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight sm:max-w-xl"
+              className="max-sm:text-3xl 2xl:text-3xl text-5xl text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight sm:max-w-xl"
             >
               Le visage derrière <span className="text-primary">Nexmyr.</span>
               <Badge variant="outline" className="max-sm:hidden text-sm">
-                Brian Coupama • Développeur & Fondateur de Nexmyr
+                Brian Coupama • Développeur web & Fondateur de Nexmyr
               </Badge>
             </Title>
           </div>
@@ -53,7 +53,7 @@ export default function AboutMe({ profile }: { profile: UserType | null }) {
                 Brian Coupama
               </p>
               <span className="inline-flex items-center gap-0.5 text-muted-foreground">
-                Développeur & Fondateur de Nexmyr
+                Développeur Web & Fondateur de Nexmyr
               </span>
             </div>
           </div>

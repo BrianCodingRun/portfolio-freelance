@@ -6,12 +6,11 @@ import Link from "next/link";
 
 export const metadata: Metadata = buildMetadata({
   title: "Mentions légales",
-  description:
-    "Mentions légales du site Nexmyr — Informations légales, propriété intellectuelle, confidentialité et conditions d'utilisation.",
+  description: "Mentions légales",
   path: "/legal",
 });
 
-const LAST_UPDATE = "3 mai 2026";
+const LAST_UPDATE = "18 décembre 2026";
 
 const sections = [
   { id: "identite", label: "Identité" },
@@ -20,6 +19,7 @@ const sections = [
   { id: "interactivite", label: "Interactivité" },
   { id: "propriete", label: "Propriété intellectuelle" },
   { id: "liens", label: "Liens" },
+  { id: "affiliation", label: "Liens affiliés" },
   { id: "privacy", label: "Confidentialité" },
   { id: "cgv", label: "CGV" },
 ];
@@ -140,11 +140,12 @@ export default function MentionsLegales() {
 
         {/* Section : Conditions d'utilisation */}
         <div id="conditions" className="flex flex-col gap-4 scroll-mt-20">
-          <SectionTitle>{"Conditions d'utilisation"}</SectionTitle>
+          <SectionTitle>Conditions d'utilisation</SectionTitle>
           <Prose>
-            {
-              "L'utilisation du présent site implique l'acceptation pleine et entière des conditions générales d'utilisation décrites ci-après. Ces conditions d'utilisation sont susceptibles d'être modifiées ou complétées à tout moment."
-            }
+            "L'utilisation du présent site implique l'acceptation pleine et
+            entière des conditions générales d'utilisation décrites ci-après.
+            Ces conditions d'utilisation sont susceptibles d'être modifiées ou
+            complétées à tout moment.
           </Prose>
         </div>
 
@@ -154,9 +155,11 @@ export default function MentionsLegales() {
         <div id="informations" className="flex flex-col gap-4 scroll-mt-20">
           <SectionTitle>Informations</SectionTitle>
           <Prose>
-            {
-              "Les informations et documents du site sont présentés à titre indicatif, sans caractère exhaustif, et ne peuvent engager la responsabilité du propriétaire du site. Le propriétaire du site ne peut être tenu responsable des dommages directs et indirects consécutifs à l'accès au site."
-            }
+            Les informations et documents du site sont présentés à titre
+            indicatif, sans caractère exhaustif, et ne peuvent engager la
+            responsabilité du propriétaire du site. Le propriétaire du site ne
+            peut être tenu responsable des dommages directs et indirects
+            consécutifs à l'accès au site.
           </Prose>
         </div>
 
@@ -169,8 +172,7 @@ export default function MentionsLegales() {
             Les utilisateurs du site peuvent y déposer du contenu, apparaissant
             sur le site dans des espaces dédiés (notamment via les
             commentaires). Le contenu déposé reste sous la responsabilité de
-            leurs auteurs, qui en assument pleinement {"l'entière"}
-            responsabilité juridique.
+            leurs auteurs, qui en assument l'entière responsabilité juridique.
           </Prose>
           <Prose>
             Le propriétaire du site se réserve néanmoins le droit de retirer
@@ -189,19 +191,20 @@ export default function MentionsLegales() {
             Sauf mention contraire, tous les éléments accessibles sur le site
             (textes, images, graphismes, logo, icônes, sons, logiciels, etc.)
             restent la propriété exclusive de leurs auteurs, en ce qui concerne
-            les droits de propriété intellectuelle ou les droits
-            {"d'usage"}.
+            les droits de propriété intellectuelle ou les droits d'usage".
           </Prose>
           <Prose>
             Toute reproduction, représentation, modification, publication,
             adaptation de tout ou partie des éléments du site, quel que soit le
             moyen ou le procédé utilisé, est interdite, sauf autorisation écrite
-            préalable de {"l'auteur"}.
+            préalable de l'auteur.
           </Prose>
           <Prose>
-            {
-              "Toute exploitation non autorisée du site ou de l'un quelconque des éléments qu'il contient est considérée comme constitutive d'une contrefaçon et passible de poursuites. Les marques et logos reproduits sur le site sont déposés par les sociétés qui en sont propriétaires."
-            }
+            Toute exploitation non autorisée du site ou de l'un quelconque des
+            éléments qu'il contient est considérée comme constitutive d'une
+            contrefaçon et passible de poursuites. Les marques et logos
+            reproduits sur le site sont déposés par les sociétés qui en sont
+            propriétaires.
           </Prose>
         </div>
 
@@ -213,18 +216,17 @@ export default function MentionsLegales() {
 
           <SubTitle>Liens sortants</SubTitle>
           <Prose>
-            Le propriétaire du site décline toute responsabilité et {"n'est"}{" "}
-            pas engagé par le référencement via des liens hypertextes, de
-            ressources tierces présentes sur le réseau Internet, tant en ce qui
-            concerne leur contenu que leur pertinence.
+            Le propriétaire du site décline toute responsabilité et n'est pas
+            engagé par le référencement via des liens hypertextes, de ressources
+            tierces présentes sur le réseau Internet, tant en ce qui concerne
+            leur contenu que leur pertinence.
           </Prose>
 
           <SubTitle>Liens entrants</SubTitle>
           <Prose>
-            {
-              "Le propriétaire du site autorise les liens hypertextes vers l'une des pages de ce site, à condition que ceux-ci ouvrent une nouvelle fenêtre et soient présentés de manière non équivoque afin d'éviter"
-            }
-            :
+            Le propriétaire du site autorise les liens hypertextes vers l'une
+            des pages de ce site, à condition que ceux-ci ouvrent une nouvelle
+            fenêtre et soient présentés de manière non équivoque afin d'éviter:
           </Prose>
           <ul className="flex flex-col gap-2 pl-4">
             {[
@@ -241,9 +243,48 @@ export default function MentionsLegales() {
             ))}
           </ul>
           <Prose>
-            {
-              "Le propriétaire du site se réserve le droit de demander la suppression d'un lien s'il estime que le site source ne respecte pas les règles ainsi définies."
-            }
+            Le propriétaire du site se réserve le droit de demander la
+            suppression d'un lien s'il estime que le site source ne respecte pas
+            les règles ainsi définies.
+          </Prose>
+        </div>
+
+        <Separator />
+
+        {/* Section : Liens affiliés */}
+        <div id="affiliation" className="flex flex-col gap-4 scroll-mt-20">
+          <SectionTitle>Liens affiliés</SectionTitle>
+          <Prose>
+            Certains liens présents sur ce site, notamment dans le pied de page
+            (rubrique « Outils que j’utilise »), sont des liens d’affiliation.
+            Si vous souscrivez à un service en passant par l’un d’eux, Nexmyr
+            peut percevoir une commission de la part du partenaire concerné.
+            Selon les offres du partenaire, vous pouvez également bénéficier
+            d’avantages ou de réductions.
+          </Prose>
+          <Prose>
+            Ces recommandations portent sur des outils que j’utilise moi-même
+            dans le cadre de mon activité. Les partenaires actuels sont :
+          </Prose>
+          <ul className="flex flex-col gap-2 pl-4">
+            {[
+              "Hostinger — hébergement web.",
+              "Indy — comptabilité pour auto-entrepreneurs.",
+            ].map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-2 text-sm text-muted-foreground"
+              >
+                <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0 mt-1.5" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <Prose>
+            Ces liens sont signalés par l’attribut <code>rel="sponsored"</code>.
+            Après un clic, le partenaire peut déposer ses propres cookies de
+            suivi, soumis à sa propre politique de confidentialité, sur laquelle
+            Nexmyr n’a aucun contrôle.
           </Prose>
         </div>
 

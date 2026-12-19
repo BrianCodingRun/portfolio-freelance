@@ -1,6 +1,8 @@
 import { whyMeData } from "@/app/data/whyMeData";
 import Column from "@/components/Column";
 import Section from "@/components/Section";
+import Subtitle from "@/components/Subtitle";
+import Title from "@/components/Title";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { ArrowRight } from "lucide-react";
@@ -19,21 +21,24 @@ export default function WhyMe() {
                 aria-hidden="true"
                 className="h-px w-20 md:w-8 bg-primary"
               />
-              Nexmyr · Un seul interlocuteur
+              Nexmyr·Un seul interlocuteur
             </p>
 
             {/* &nbsp; évite que le « ? » passe seul à la ligne */}
-            <h2 className="mt-6 text-balance text-4xl font-semibold tracking-tight text-neutral-800 dark:text-zinc-200 md:text-5xl xl:text-6xl">
+            <Title
+              level={2}
+              className="mt-6 text-balance text-4xl font-semibold tracking-tight text-neutral-800 dark:text-zinc-200 md:text-5xl xl:text-6xl"
+            >
               Pourquoi me <span className="text-primary">choisir&nbsp;?</span>
-            </h2>
+            </Title>
 
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
+            <Subtitle className="mt-6 max-w-xl text-base text-muted-foreground md:text-lg">
               Confier ton site web ou ton application à{" "}
               <strong className="font-semibold text-foreground">Nexmyr</strong>,
               c’est travailler directement avec un développeur indépendant à
               l’écoute de tes enjeux — sans intermédiaire, sans jargon opaque et
               avec un vrai souci du détail.
-            </p>
+            </Subtitle>
 
             <dl className="mt-8 max-w-xl space-y-1 border-t pt-6 font-mono text-xs leading-relaxed text-muted-foreground">
               <div>

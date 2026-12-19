@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -10,15 +10,16 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 import { fade, mobileMenu, slideUp, slideUpSkew } from "@/lib/motion/";
+import { cn } from "@/lib/utils";
 import Logo from "@/public/assets/nexmyr_logo.svg";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
+  ArrowUpRight,
   ChevronRight,
   CodeXml,
   Monitor,
   ScanSearch,
-  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -33,6 +34,7 @@ import {
 } from "react-icons/fa6";
 import SquareEffect from "./SquareEffect";
 import { ToggleTheme } from "./ToggleTheme";
+import { Separator } from "./ui/separator";
 
 type SubItem = {
   name: string;
@@ -59,8 +61,7 @@ const navLinks: Navlink[] = [
     items: [
       {
         name: "Audit sites web",
-        description:
-          "Soumets l'adresse de ton site. Je prendrai le temps de l'analyser personnellement.",
+        description: "Pour un projet de refonte de votre site web.",
         picture: "/images/pricings/sites-web.webp",
         href: "/audit",
         icon: ScanSearch,
@@ -75,19 +76,10 @@ const navLinks: Navlink[] = [
       {
         name: "Applications",
         description:
-          "Des solutions métier pour répondre aux besoins spécifiques de votre entreprise.",
+          "Des solutions métier pour répondre aux besoins de votre entreprise.",
         picture: "/images/pricings/applications.webp",
         href: "/pricings/applications",
         icon: CodeXml,
-      },
-      {
-        name: "Maintenance",
-        // TODO : adapter la description et l'image (copie d'« Applications »)
-        description:
-          "Mises à jour, sécurité et évolutions pour garder votre site performant.",
-        picture: "/images/pricings/maintenance.webp",
-        href: "/pricings/maintenance",
-        icon: ShieldCheck,
       },
     ],
   },
@@ -156,7 +148,10 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
   const activeLink = navLinks.find((link) => link.name === activePanel);
 
   return (
-    <NavigationMenu className="flex items-center justify-between max-w-full h-20">
+    <NavigationMenu
+      className="flex items-center justify-between max-w-full h-20"
+      align="center"
+    >
       <div className="flex items-center shrink-0">
         <Link
           href="/"
@@ -180,7 +175,7 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
               <>
                 <NavigationMenuTrigger>{link.name}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-172 grid-cols-2 gap-3 p-3">
+                  <ul className="grid w-210 grid-cols-3 gap-3 p-3">
                     {link.items.map((item, index) => (
                       <li key={item.href}>
                         <NavigationMenuLink
@@ -227,11 +222,11 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                                 <item.icon className="h-8 w-8 text-primary" />
                               </div>
 
-                              <div className="space-y-1.5 pb-4">
-                                <p className="text-xl font-semibold">
+                              <div className="space-y-1.5">
+                                <p className="text-xl font-medium">
                                   {item.name}
                                 </p>
-                                <p className="line-clamp-3 text-sm text-muted-foreground">
+                                <p className="line-clamp-3 text-sm text-muted-foreground font-normal">
                                   {item.description}
                                 </p>
                               </div>
@@ -241,6 +236,21 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                       </li>
                     ))}
                   </ul>
+                  <div className="pt-4 pb-1 px-4 space-y-2">
+                    <Separator />
+                    <div className="flex items-center justify-end">
+                      <Link
+                        href="/pricings"
+                        className={cn(
+                          buttonVariants({ variant: "link" }),
+                          "group gap-0.5",
+                        )}
+                      >
+                        Voir toutes les prestations
+                        <ArrowUpRight className="size-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                      </Link>
+                    </div>
+                  </div>
                 </NavigationMenuContent>
               </>
             ) : (
@@ -313,10 +323,10 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                     animate="center"
                     exit="exit"
                     transition={{ duration: 0.25, ease: "easeInOut" }}
-                    className="space-y-6"
+                    className="space-y-3"
                   >
                     {navLinks.map((link) => (
-                      <div key={link.href} className="overflow-y-hidden">
+                      <div key={link.href} className="overflow-y-hidden py-2">
                         <motion.div
                           variants={slideUpSkew}
                           initial="closed"
@@ -332,7 +342,7 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                                 pathname.startsWith(link.href)
                                   ? "text-primary"
                                   : ""
-                              } flex w-full items-center justify-between text-left text-5xl font-semibold transition-colors focus:underline`}
+                              } flex w-full items-end justify-between text-left text-5xl font-semibold transition-colors focus:underline`}
                             >
                               {link.name}
                               <ChevronRight className="h-8 w-8 shrink-0 text-muted-foreground" />

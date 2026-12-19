@@ -33,9 +33,9 @@ export default function Skills() {
           </div>
           <Title
             level={2}
-            className="max-sm:text-3xl 2xl:text-3xl text-5xl font-bold text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight md:max-w-lg md:mx-auto"
+            className="max-sm:text-3xl 2xl:text-3xl text-5xl text-neutral-800 dark:text-zinc-200 md:leading-snug leading-tight md:max-w-lg md:mx-auto"
           >
-            Avec quoi je <span className="text-primary">travaille.</span>
+            Avec quoi <span className="text-primary">je travaille.</span>
           </Title>
           <Subtitle className="max-sm:text-lg 2xl:text-xl text-xl leading-relaxed sm:max-w-lg sm:mx-auto">
             {

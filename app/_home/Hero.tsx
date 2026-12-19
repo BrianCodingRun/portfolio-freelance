@@ -15,6 +15,7 @@ import {
   Construction,
   Globe,
   ScanEye,
+  ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -139,6 +140,14 @@ export default function Hero() {
               <ArrowRight className="size-4" aria-hidden="true" />
             </Button>
           </form>
+          <p className="flex items-center gap-2 text-xs text-muted-foreground">
+            <ShieldCheck
+              className="size-4 shrink-0 text-primary"
+              aria-hidden="true"
+            />
+            Gratuit et sans engagement. Ton adresse n'est utilisée que pour
+            réaliser l'audit.
+          </p>
         </div>
       </div>
     </Section>

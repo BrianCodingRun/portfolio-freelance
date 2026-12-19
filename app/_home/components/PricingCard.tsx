@@ -109,19 +109,18 @@ export default function PricingCard({ pricing }: PricingCardProps) {
             </span>
           ) : (
             <>
-              <span className="text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
+              <span className="text-4xl font-semibold font-mono tracking-tight text-foreground md:text-5xl">
                 {currencyFormatter.format(discountedPrice)}
               </span>
 
               <span className="pb-1 text-sm font-medium text-muted-foreground">
-                HT*
                 {isMaintenance && "/mois"}
               </span>
             </>
           )}
 
           {promoActive && (
-            <span className="pb-1 text-sm text-muted-foreground line-through">
+            <span className="pb-1 text-sm text-muted-foreground line-through font-mono">
               {currencyFormatter.format(pricing.price)}
             </span>
           )}
@@ -134,9 +133,9 @@ export default function PricingCard({ pricing }: PricingCardProps) {
         )}
 
         {pricing.delay && (
-          <p className="text-sm font-medium text-muted-foreground">
-            {!isMaintenance && "Livraison : "}
-            {pricing.delay}
+          <p className="text-sm text-muted-foreground">
+            {!isMaintenance && <>Livraison: </>}
+            <span className="font-medium">{pricing.delay}</span>
           </p>
         )}
       </div>

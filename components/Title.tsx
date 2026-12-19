@@ -15,7 +15,10 @@ export default function Title({ level, className, children, id }: TitleProps) {
     return (
       <Tag
         id={id}
-        className={cn("text-3xl md:text-4xl font-bold text-primary", className)}
+        className={cn(
+          "text-3xl md:text-4xl font-extrabold font-heading text-primary",
+          className,
+        )}
       >
         {children}
       </Tag>
@@ -24,7 +27,10 @@ export default function Title({ level, className, children, id }: TitleProps) {
     return (
       <Tag
         id={id}
-        className={cn("text-2xl md:text-3xl font-bold text-primary", className)}
+        className={cn(
+          "text-2xl md:text-3xl font-semibold text-primary",
+          className,
+        )}
       >
         {children}
       </Tag>

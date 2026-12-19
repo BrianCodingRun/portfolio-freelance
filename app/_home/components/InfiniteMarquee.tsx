@@ -7,7 +7,7 @@ const texts = [
   "Boutique en ligne",
   "Application mobile",
   "Site vitrine",
-  "Application web",
+  "Application métier",
 ];
 const COPIES = 4;
 const SECONDS_PER_ITEM = 8;

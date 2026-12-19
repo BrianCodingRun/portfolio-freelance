@@ -56,10 +56,10 @@ export default function HeroPricing() {
 
           <Title
             level={1}
-            className="max-w-3xl text-left text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-6xl text-neutral-900 dark:text-zinc-300"
+            className="max-w-3xl text-left text-3xl font-default font-semibold leading-tight tracking-tight sm:text-4xl lg:text-7xl text-neutral-900 dark:text-zinc-300"
           >
-            Des solutions adaptées{" "}
-            <span className="text-primary">à chaque projet.</span>
+            Des solutions adaptées à{" "}
+            <span className="text-primary">chaque projet.</span>
           </Title>
 
           <Subtitle className="mt-5 max-w-xl text-left text-base leading-relaxed text-muted-foreground sm:text-lg">

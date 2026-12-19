@@ -20,7 +20,7 @@ export default function WhyMeCard({
       </div>
 
       {/* Titre + description */}
-      <h3 className="mt-6 text-balance text-xl font-semibold tracking-tight md:text-2xl">
+      <h3 className="mt-6 text-balance text-xl font-medium tracking-tight md:text-2xl">
         {item.title}
       </h3>
       <p className="mt-3 leading-relaxed text-muted-foreground">

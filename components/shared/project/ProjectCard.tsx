@@ -72,7 +72,7 @@ export function ProjectCard({ project, index = 0 }: Props) {
           {project.year && <span className="shrink-0">{project.year}</span>}
         </div>
 
-        <h3 className="text-xl font-semibold leading-tight text-card-foreground sm:text-2xl">
+        <h3 className="text-xl font-medium leading-tight text-card-foreground sm:text-2xl">
           <Link
             href={`/projects/${project.slug}`}
             className="outline-none before:absolute before:inset-0 before:content-['']"
@@ -81,7 +81,7 @@ export function ProjectCard({ project, index = 0 }: Props) {
           </Link>
         </h3>
 
-        <p className="mt-2 text-sm leading-relaxed text-muted-foreground font-medium">
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
           {project.tagline}
         </p>
 
