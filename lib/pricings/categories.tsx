@@ -61,32 +61,32 @@ export const pricingCategories = {
       eyebrow: "Pourquoi un site web ?",
       heading: (
         <>
-          Bien plus {"qu'"}une simple{" "}
-          <span className="text-primary">vitrine.</span>
+          Vos clients vous cherchent{" "}
+          <span className="text-primary">déjà en ligne.</span>
         </>
       ),
       description:
-        "Aujourd'hui, vos futurs clients recherchent des informations en ligne avant de faire leur choix. Un site web professionnel vous permet d'être présent, de rassurer et de donner envie de vous contacter.",
+        "Avant d'appeler, de réserver ou de passer vous voir, beaucoup de futurs clients vérifient qui vous êtes sur Internet. Un site clair répond à leurs questions à votre place, même quand vous êtes en rendez-vous, sur un chantier ou en week-end.",
       items: [
         {
-          title: "Soyez visible",
+          title: "Soyez trouvé au bon moment",
           description:
-            "Permettez à vos futurs clients de découvrir votre activité, vos services et vos coordonnées à tout moment.",
+            "Quelqu'un cherche « carreleur à Saint-Pierre » ou « gîte à Cilaos » : votre site est là pour répondre, jour et nuit, sans que vous ayez à décrocher.",
         },
         {
-          title: "Inspirez confiance",
+          title: "Rassurez avant le premier appel",
           description:
-            "Présentez votre savoir-faire et renforcez votre crédibilité avec une présence professionnelle en ligne.",
+            "Vos services, vos réalisations, vos avis : le visiteur sait à qui il a affaire. Quand il vous contacte, il est déjà à moitié convaincu.",
         },
         {
-          title: "Facilitez les échanges",
+          title: "Un chemin simple vers le contact",
           description:
-            "Offrez à vos visiteurs un moyen simple de vous contacter, de demander un devis ou de prendre rendez-vous.",
+            "Un bouton pour appeler, un formulaire de devis, un lien de rendez-vous : chaque page mène à une action, jamais à une impasse.",
         },
         {
-          title: "Démarquez-vous",
+          title: "Gagnez du temps au quotidien",
           description:
-            "Valorisez votre identité et vos atouts pour faire la différence face à vos concurrents.",
+            "Moins de questions répétées au téléphone, des demandes mieux préparées, et une adresse unique à mettre sur vos cartes de visite, flyers et réseaux.",
         },
       ],
     },
@@ -204,32 +204,32 @@ export const pricingCategories = {
       eyebrow: "Pourquoi entretenir votre site ?",
       heading: (
         <>
-          Votre site mérite de rester{" "}
-          <span className="text-primary">entre de bonnes mains.</span>
+          Un site oublié finit par{" "}
+          <span className="text-primary">coûter des clients.</span>
         </>
       ),
       description:
-        "La mise en ligne n'est que le début. Pour continuer à fonctionner correctement, votre site nécessite un suivi régulier. La maintenance permet de limiter les risques, de préserver ses performances et d'intervenir lorsqu'un problème survient.",
+        "Une fois en ligne, un site continue de vivre : les outils sur lesquels il repose évoluent, des failles sont corrigées, un certificat expire, une page cesse de s'afficher. Sans suivi, on s'en aperçoit souvent quand un client vous le signale. La maintenance vous évite ce scénario.",
       items: [
         {
-          title: "Renforcez votre sécurité",
+          title: "Des mises à jour sans surprise",
           description:
-            "Maintenez vos composants à jour pour réduire les risques liés aux vulnérabilités connues.",
+            "Les composants de votre site sont mis à jour régulièrement pour corriger les failles connues, sans casser ce qui fonctionne.",
         },
         {
-          title: "Préservez vos performances",
+          title: "Des sauvegardes sur lesquelles compter",
           description:
-            "Surveillez le bon fonctionnement de votre site pour offrir une expérience agréable à vos visiteurs.",
+            "Une erreur, un piratage, une mauvaise manipulation : votre site peut être restauré rapidement au lieu de repartir de zéro.",
         },
         {
-          title: "Limitez les interruptions",
+          title: "Un problème repéré avant vos clients",
           description:
-            "Identifiez les anomalies et intervenez rapidement pour réduire les perturbations de votre activité.",
+            "Page qui ne s'affiche plus, formulaire en panne, certificat expiré : je surveille et j'interviens avant que vous ne perdiez des demandes.",
         },
         {
-          title: "Restez serein",
+          title: "Un interlocuteur qui connaît votre site",
           description:
-            "Bénéficiez d'un accompagnement technique régulier sans devoir gérer seul les problèmes de votre site.",
+            "Un texte à changer, une photo à ajouter, une question : vous écrivez à la personne qui l'a construit, pas à un support anonyme.",
         },
       ],
     },
