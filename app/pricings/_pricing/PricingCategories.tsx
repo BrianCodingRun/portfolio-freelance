@@ -2,7 +2,7 @@ import Section from "@/components/Section";
 import Subtitle from "@/components/Subtitle";
 import Title from "@/components/Title";
 import type { FormulaPricing, Pricing } from "@/types/pricing";
-import { ArrowUpRight, Code2, Monitor, ShieldCheck } from "lucide-react";
+import { ArrowRight, Code2, Monitor, ShieldCheck } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -76,7 +76,7 @@ export default function PricingCategories({
   pricings: Pricing[];
 }) {
   return (
-    <Section id="services" className="scroll-mt-24 py-20 md:py-20">
+    <Section id="services" className="scroll-mt-28 py-12">
       {/* En-tête de section */}
       <div className="mb-12 max-w-2xl">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-primary sm:text-sm">
@@ -92,8 +92,8 @@ export default function PricingCategories({
         </Title>
 
         <Subtitle className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Chaque projet est unique. Découvrez mes prestations et choisissez
-          celle qui correspond à vos objectifs.
+          Un site pour être visible, une application pour gagner du temps, une
+          maintenance pour dormir tranquille.
         </Subtitle>
       </div>
 
@@ -176,7 +176,7 @@ export default function PricingCategories({
                   {startingPrice !== null ? (
                     <>
                       <p className="text-xs text-muted-foreground">
-                        A partir de
+                        À partir de
                       </p>
 
                       <h4 className="text-3xl font-semibold font-mono tracking-tight text-foreground">
@@ -195,11 +195,23 @@ export default function PricingCategories({
 
                 {/* Navigation */}
                 <div className="mt-8 flex items-center justify-between text-sm font-medium text-primary">
-                  <span>Découvrir les offres</span>
+                  <span>
+                    Découvrir les offres{" "}
+                    <span className="sr-only">
+                      de
+                      {category.id === "pack"
+                        ? " création de site web"
+                        : category.id === "app"
+                          ? " création d'applications"
+                          : category.id === "maintenance"
+                            ? " maintenance"
+                            : null}
+                    </span>
+                  </span>
 
-                  <ArrowUpRight
+                  <ArrowRight
                     aria-hidden="true"
-                    className="size-5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                    className="size-5 transition-transform duration-300 group-hover:translate-x-1"
                   />
                 </div>
               </div>

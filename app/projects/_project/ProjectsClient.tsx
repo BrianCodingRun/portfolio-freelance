@@ -19,10 +19,10 @@ import Section from "@/components/Section";
 import { ProjectCard } from "@/components/shared/project/ProjectCard";
 import Subtitle from "@/components/Subtitle";
 import Title from "@/components/Title";
-import { buttonVariants } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
-import { Mail } from "lucide-react";
 import Link from "next/link";
 
 // const FILTERS = [
@@ -46,6 +46,7 @@ type Props = {
 };
 
 export function ProjectsClient({ projects }: Props) {
+  const isMobile = useIsMobile();
   // const [activeFilter, setActiveFilter] = useState<FilterId>("all"); // Pour plus tard
 
   // const filtered = useMemo(() => {
@@ -57,27 +58,36 @@ export function ProjectsClient({ projects }: Props) {
   //   return filtered.filter((p) => p || activeFilter !== "all");
   // }, [filtered, activeFilter]);
 
+  const hasClientProject = projects.some((p) => p.client === "client");
+
   return (
     <Section>
-      <div className="py-12 space-y-12">
+      <div className="py-12 space-y-8 md:space-y-12">
         {/* En-tête */}
-        <header className="space-y-2 max-w-xl">
-          <span className="text-xs md:text-sm font-semibold tracking-widest text-primary uppercase">
-            Nexmyr · Portfolio
-          </span>
+        <header className="space-y-2 max-sm:space-y-4 max-w-3xl">
+          <div className="flex items-center gap-2">
+            <div className="bg-primary w-7 h-px origin-left" />
+            <span className="text-xs tracking-widest text-primary uppercase">
+              Réalisations & Projets · Nexmyr
+            </span>
+          </div>
 
           <Title
             level={1}
-            className="2xl:text-5xl text-3xl font-bold text-neutral-800 dark:text-zinc-200 leading-snug sm:max-w-xl"
+            className="text-balance text-[26px] font-semibold font-default max-sm:leading-8 leading-16 tracking-tight text-neutral-800 dark:text-zinc-300 sm:text-4xl md:text-5xl xl:text-6xl"
           >
-            Mes <span className="text-primary">réalisations</span>
+            Mes projets web à {!isMobile && <br />}{" "}
+            <span className="text-primary">La Réunion.</span>
           </Title>
 
           <Subtitle className="py-0">
-            Chaque projet répond à un besoin différent, avec la stack la plus
-            adaptée — pour un client ou à titre personnel.
+            {hasClientProject
+              ? "Sites web, applications métier et outils sur mesure : chaque projet répond à un besoin précis, pour un client ou à titre personnel."
+              : "Projets personnels et de formation qui montrent ma façon de concevoir des sites web et des applications sur mesure. Les premiers projets clients viendront les rejoindre ici."}
           </Subtitle>
         </header>
+
+        <Separator />
 
         {/* Filtres */}
         {/* <FadeUp delay={0.02}>
@@ -155,29 +165,47 @@ export function ProjectsClient({ projects }: Props) {
           </div>
         )}
       </div>
-      <section
-        aria-labelledby="pricing-cta-title"
-        className="mx-auto space-y-4 border bg-card rounded-sm p-4 text-center mb-12 md:p-8"
-      >
-        <span className="block text-xs uppercase">Passons à l'action</span>
-
-        <h2 id="pricing-cta-title" className="text-2xl font-semibold">
-          Un projet en tête ?
-        </h2>
-
-        <p className="text-muted-foreground mx-auto max-w-lg text-lg">
-          Une idée de plateforme, un site à créer, un besoin métier à
-          digitaliser — discutons-en.
-        </p>
-
-        <Link
-          href="/contact"
-          className={cn(buttonVariants({ variant: "default" }), "mt-4")}
+      <Section className="px-0 md:px-0 py-6 md:py-14">
+        <Title
+          level={2}
+          className="max-w-2xl dark:text-zinc-300 text-neutral-800 text-balance text-2xl font-semibold tracking-tight sm:text-3xl"
         >
-          <Mail aria-hidden="true" className="size-5" />
-          Me contacter
-        </Link>
-      </section>
+          Un projet de site web ou d'application ? Parlons-en maintenant autour
+          d'un café.
+        </Title>
+        <div className="mt-6">
+          <Link
+            href="https://calendly.com/nexmyr/premier-echange"
+            className="inline-flex h-11 items-center justify-center rounded-sm bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            Échangeons sur votre projet
+          </Link>
+        </div>
+        <p className="mt-10 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+          Parcourez aussi mes offres de{" "}
+          <Link
+            href="/pricings/sites-web"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            création de site web
+          </Link>{" "}
+          (vitrine, boutique en ligne, refonte) et de{" "}
+          <Link
+            href="/pricings/applications"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            développement d&apos;applications
+          </Link>
+          . Je propose aussi des{" "}
+          <Link
+            href="/pricings/maintenance"
+            className="underline underline-offset-4 hover:text-foreground"
+          >
+            prestations de maintenance
+          </Link>{" "}
+          de vos sites web si ceux ci sont réalisés par mes soins.
+        </p>
+      </Section>
     </Section>
   );
 }

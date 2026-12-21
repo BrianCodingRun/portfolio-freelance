@@ -20,6 +20,7 @@ import {
   CodeXml,
   Monitor,
   ScanSearch,
+  ShieldCheck,
   type LucideIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -42,6 +43,7 @@ type SubItem = {
   picture: string;
   href: string;
   icon: LucideIcon;
+  picturePosition?: string;
 };
 
 type Navlink = {
@@ -52,7 +54,7 @@ type Navlink = {
 
 const navLinks: Navlink[] = [
   {
-    name: "Portfolio",
+    name: "Projets",
     href: "/projects",
   },
   {
@@ -63,8 +65,9 @@ const navLinks: Navlink[] = [
         name: "Audit sites web",
         description: "Pour un projet de refonte de votre site web.",
         picture: "/images/pricings/sites-web.webp",
-        href: "/audit",
+        href: "/audit-sites-web",
         icon: ScanSearch,
+        picturePosition: "center 15%",
       },
       {
         name: "Sites web",
@@ -72,6 +75,7 @@ const navLinks: Navlink[] = [
         picture: "/images/pricings/sites-web.webp",
         href: "/pricings/sites-web",
         icon: Monitor,
+        picturePosition: "center 80%",
       },
       {
         name: "Applications",
@@ -81,7 +85,18 @@ const navLinks: Navlink[] = [
         href: "/pricings/applications",
         icon: CodeXml,
       },
+      {
+        name: "Maintenance",
+        description: "Mises à jour, sécurité et sauvegardes de votre site.",
+        picture: "/images/pricings/maintenance.webp", // adapte au bon fichier
+        href: "/pricings/maintenance",
+        icon: ShieldCheck,
+      },
     ],
+  },
+  {
+    name: "Kap numérik",
+    href: "/kap-numerik",
   },
   {
     name: "Qui suis-je",
@@ -175,19 +190,19 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
               <>
                 <NavigationMenuTrigger>{link.name}</NavigationMenuTrigger>
                 <NavigationMenuContent>
-                  <ul className="grid w-210 grid-cols-3 gap-3 p-3">
+                  <ul className="grid w-148 grid-cols-2 gap-3 p-3">
                     {link.items.map((item, index) => (
                       <li key={item.href}>
                         <NavigationMenuLink
                           render={
                             <Link
                               href={item.href}
-                              className="group relative isolate flex h-56 flex-col justify-between overflow-hidden rounded-sm border p-4 focus-visible:ring-2 focus-visible:ring-primary"
+                              className="group relative isolate flex h-56 flex-col justify-between overflow-hidden rounded-sm border px-4 py-5 focus-visible:ring-2 focus-visible:ring-primary"
                             >
                               {/* Image de fond + voile sombre pour la lisibilité */}
                               <div
                                 aria-hidden="true"
-                                className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[55%] overflow-hidden"
+                                className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[50%] overflow-hidden"
                               >
                                 <Image
                                   src={item.picture}
@@ -276,7 +291,7 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
           aria-expanded={isOpen}
           className="inline-flex p-0 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white"
         >
-          <span className="sr-only">Open main menu</span>
+          <span className="sr-only">Ouvrir le menu principal</span>
 
           <div className="relative w-10 h-10">
             <span className="w-6 h-0.5 absolute top-3 left-2/4 -translate-2/4 block bg-neutral-700 dark:bg-zinc-200" />
@@ -382,59 +397,59 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                       Retour
                     </Button>
 
-                    <ul className="mt-6 flex flex-col gap-3">
+                    <ul className="mt-6 flex flex-col gap-3 pr-2">
                       {activeLink.items?.map((item, index) => (
                         <li key={item.href}>
                           <Link
                             href={item.href}
                             onClick={toggleMenu}
-                            className="group relative isolate flex h-40 flex-col justify-between overflow-hidden rounded-sm border border-white/10 p-4 focus-visible:ring-2 focus-visible:ring-primary"
+                            className="group block overflow-hidden rounded-lg border bg-card transition-colors active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                           >
-                            {/* Image de fond + voile sombre */}
-                            <div
-                              aria-hidden="true"
-                              className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-16 overflow-hidden"
-                            >
+                            {/* En-tête : image + fondu vers la couleur de la carte */}
+                            <div className="relative h-24 overflow-hidden">
                               <Image
                                 src={item.picture}
                                 alt=""
                                 fill
                                 sizes="(max-width: 767px) 100vw, 33vw"
-                                className="
-                                  object-cover object-center
-                                  grayscale sepia
-                                  opacity-50
-                                  transition-transform duration-300
-                                  group-hover:scale-105
-                                "
+                                style={{
+                                  objectPosition:
+                                    item.picturePosition ?? "center",
+                                }}
+                                className="object-cover grayscale sepia opacity-50 transition-transform duration-300 group-active:scale-105"
                               />
-
-                              {/* Fondu progressif vers la couleur de la carte */}
                               <div
-                                className="
-                                  absolute inset-0
-                                  bg-linear-to-b
-                                  from-card/85
-                                  via-card/25
-                                  to-card
-                                "
+                                aria-hidden="true"
+                                className="absolute inset-0 bg-linear-to-b from-card/85 via-card/25 to-card"
                               />
-                            </div>
-
-                            <div className="flex items-start justify-between">
-                              <span className="text-sm text-primary">
+                              <span
+                                aria-hidden="true"
+                                className="absolute left-3 top-3 rounded-md bg-background/70 px-2 py-0.5 font-mono text-xs text-primary backdrop-blur-sm"
+                              >
                                 {String(index + 1).padStart(2, "0")}
                               </span>
-                              <item.icon className="h-4 w-4 text-muted-foreground" />
+                              <span className="absolute right-3 top-3 grid size-8 place-items-center rounded-md bg-background/70 text-primary backdrop-blur-sm">
+                                <item.icon
+                                  aria-hidden="true"
+                                  className="size-4"
+                                />
+                              </span>
                             </div>
 
-                            <div className="space-y-1">
-                              <p className="text-lg font-semibold">
-                                {item.name}
-                              </p>
-                              <p className="line-clamp-2 text-sm text-muted-foreground">
-                                {item.description}
-                              </p>
+                            {/* Texte : remonte légèrement dans le fondu */}
+                            <div className="relative -mt-5 flex items-center gap-3 px-4 pb-4">
+                              <div className="min-w-0 flex-1 space-y-1">
+                                <p className="text-lg font-semibold">
+                                  {item.name}
+                                </p>
+                                <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                                  {item.description}
+                                </p>
+                              </div>
+                              <ChevronRight
+                                aria-hidden="true"
+                                className="size-4 shrink-0 text-primary transition-transform group-active:translate-x-0.5"
+                              />
                             </div>
                           </Link>
                         </li>
@@ -444,9 +459,10 @@ export default function Navbar({ isScrolled }: { isScrolled: boolean }) {
                     <Link
                       href={activeLink.href}
                       onClick={toggleMenu}
-                      className="mt-4 block text-sm text-muted-foreground underline-offset-4 hover:underline"
+                      className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
                     >
                       Voir toutes les prestations
+                      <ChevronRight aria-hidden="true" className="size-4" />
                     </Link>
                   </motion.div>
                 )}

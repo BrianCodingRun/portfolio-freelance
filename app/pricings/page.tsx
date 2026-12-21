@@ -9,9 +9,9 @@ import ProcessProject from "./_pricing/ProcessProject";
 import WhySection from "./_pricing/WhySection";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Tarifications",
+  title: "Tarifs site web et application à La Réunion",
   description:
-    "Tarifs de création de site web et d'application sur mesure à La Réunion : site vitrine, e-commerce et solutions métier, formules Starter à Sur-mesure.",
+    "Tarifs de création de site web, de développement d'applications et de maintenance : prix et délais affichés, devis pour les projets sur mesure.",
   path: "/pricings",
 });
 

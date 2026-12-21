@@ -55,9 +55,10 @@ export default function Hero() {
 
         {/* ACCROCHE */}
         <Subtitle className="max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
-          Je crée des sites web modernes et sur-mesure pour attirer de nouveaux
-          clients, ainsi que des applications métier pour automatiser vos tâches
-          et gagner en temps et en productivité.
+          Développeur web freelance à La Réunion, je crée des sites web modernes
+          et sur-mesure pour attirer de nouveaux clients, ainsi que des
+          applications métier pour automatiser vos tâches et gagner en temps et
+          en productivité.
         </Subtitle>
 
         {/* CTA : l'action principale d'abord, bien visible */}
@@ -93,9 +94,9 @@ export default function Hero() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <ScanEye className="size-4" aria-hidden="true" />
-              <h2 className="text-base font-semibold tracking-tight">
+              <p className="text-base font-semibold tracking-tight">
                 Votre site mérite un regard neuf.
-              </h2>
+              </p>
             </div>
             <p className="text-sm text-muted-foreground">
               Je l’analyse personnellement (performances, SEO, expérience
@@ -104,7 +105,7 @@ export default function Hero() {
           </div>
 
           <form
-            action="/audit"
+            action="/audit-sites-web"
             method="GET"
             className="flex w-full flex-col gap-2 sm:flex-row"
           >

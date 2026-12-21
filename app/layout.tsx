@@ -44,27 +44,14 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nexmyr.com"),
 
   title: {
-    template:
-      "%s | Nexmyr - Créateur de sites web sur-mesure et d'applications à La Réunion",
-    default:
-      "Nexmyr - Créateur de sites web sur-mesure et d'applications à La Réunion",
+    template: "%s | Nexmyr",
+    default: "Nexmyr - Sites web sur-mesure et applications à La Réunion",
   },
-
-  keywords: [
-    "creation sites web reunion",
-    "creation applications reunion",
-    "developpeur web freelance reunion",
-    "refonte site web reunion",
-    "maintenance et suivi site web et application",
-  ],
-
-  alternates: {
-    canonical: "/",
-  },
+  description:
+    "Création de sites vitrine, boutiques en ligne, applications web et logiciels métier pour les TPE, PME et indépendants à La Réunion.",
 
   openGraph: {
-    siteName:
-      "Nexmyr - Créateur de sites web sur-mesure et d'applications à La Réunion",
+    siteName: "Nexmyr",
     locale: "fr_FR",
     type: "website",
     images: [
@@ -72,19 +59,54 @@ export const metadata: Metadata = {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Nexmyr - Créateur de sites web sur-mesure et d'applications à La Réunion",
+        alt: "Nexmyr - Sites web sur-mesure et applications à La Réunion",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title:
-      "Nexmyr - Créateur de sites web sur-mesure et d'applications à La Réunion",
-    description:
-      "Création de sites internet performants, applications web et solutions sur mesure pour les PME et indépendants à La Réunion.",
     images: ["/og-image.png"],
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://nexmyr.com/#website",
+      name: "Nexmyr",
+      url: "https://nexmyr.com",
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://nexmyr.com/#organization",
+      name: "Nexmyr",
+      url: "https://nexmyr.com",
+      description:
+        "Création de sites web sur-mesure et d'applications à La Réunion",
+      areaServed: "La Réunion",
+      // address : à aligner avec ta fiche Google (voir point 4)
+      founder: {
+        "@type": "Person",
+        name: "Brian Coupama",
+        jobTitle: "Développeur web freelance",
+      },
+      sameAs: [
+        "https://www.linkedin.com/company/nexmyr",
+        "https://www.instagram.com/nexmyr_officiel",
+        "https://x.com/nexmyr_officiel",
+      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        email: "contact@nexmyr.com",
+        areaServed: "RE",
+        availableLanguage: "fr",
+      },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -109,38 +131,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "ProfessionalService",
-              name: "Nexmyr - Créateur de solution web sur mesure",
-              url: "https://nexmyr.com",
-              address: {
-                "@type": "PostalAddress",
-                streetAddress: "47 rue Vivienne",
-                postalCode: "75002",
-                addressLocality: "Paris",
-                addressCountry: "FR",
-              },
-              areaServed: "La Réunion",
-              founder: {
-                "@type": "Person",
-                name: "Brian Coupama",
-              },
-              employee: {
-                "@type": "Person",
-                name: "Brian Coupama",
-                jobTitle: "Développeur web freelance",
-              },
-              numberOfEmployees: {
-                "@type": "QuantitativeValue",
-                value: 1,
-              },
-              sameAs: [
-                "https://www.linkedin.com/company/nexmyr",
-                "https://www.instagram.com/nexmyr_officiel",
-                "https://x.com/nexmyr_officiel",
-              ],
-            }),
+            __html: JSON.stringify(jsonLd),
           }}
         />
       </body>

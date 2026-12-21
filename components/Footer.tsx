@@ -23,6 +23,16 @@ const AFFILIATE_LINKS = [
   },
 ];
 
+const USEFUL_LINKS = [
+  { title: "Projets", href: "/projects" },
+  { title: "Création de sites web", href: "/pricings/sites-web" },
+  { title: "Développement d'applications", href: "/pricings/applications" },
+  { title: "Maintenance de sites web", href: "/pricings/maintenance" },
+  { title: "Kap Numérik", href: "/kap-numerik" },
+  { title: "Qui suis-je ?", href: "/journey" },
+  { title: "Contact", href: "/contact" },
+];
+
 export default function Footer() {
   return (
     <footer className="border-t-2 border-primary bg-card">
@@ -46,49 +56,26 @@ export default function Footer() {
           </div>
 
           {/* Navigation */}
-          <div className="space-y-4">
+          <nav aria-label="Liens utiles" className="space-y-4">
             <Title
               level={3}
               className="text-sm md:text-sm text-primary font-semibold uppercase"
             >
               Liens utiles
             </Title>
-
             <ul className="space-y-2">
-              {[
-                {
-                  title: "Portfolio",
-                  href: "/projects",
-                  ariaLabel: "Voir mes projets",
-                },
-                {
-                  title: "Prestations",
-                  href: "/pricings",
-                  ariaLabel: "Consulter mes tarifs",
-                },
-                {
-                  title: "Qui suis-je",
-                  href: "/journey",
-                  ariaLabel: "Voir mon parcours",
-                },
-                {
-                  title: "Contact",
-                  href: "/contact",
-                  ariaLabel: "Me contacter",
-                },
-              ].map((item, index) => (
-                <li key={index}>
+              {USEFUL_LINKS.map((item) => (
+                <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-muted-foreground transition-colors hover:text-primary"
-                    aria-label={item.ariaLabel}
+                    className="text-muted-foreground text-sm transition-colors hover:text-primary"
                   >
                     {item.title}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Outils (liens affiliés) */}
           <div className="space-y-4">
@@ -173,6 +160,7 @@ export default function Footer() {
                   <Link
                     href={item.href}
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="before:absolute before:inset-0 before:content-[''] text-primary"
                     aria-label={item.ariaLabel}
                   >

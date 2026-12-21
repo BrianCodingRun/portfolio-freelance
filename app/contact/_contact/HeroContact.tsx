@@ -21,7 +21,7 @@ export default function HeroContact() {
           />
 
           <span className="text-xs font-semibold uppercase tracking-wider text-primary sm:text-sm">
-            Parlons de votre projet
+            Travaillons ensemble
           </span>
 
           <Separator
@@ -35,7 +35,7 @@ export default function HeroContact() {
           level={1}
           className="text-[clamp(1.35rem,5.5vw,1.875rem)] font-bold leading-tight tracking-tight text-current sm:text-4xl lg:text-5xl 2xl:text-6xl"
         >
-          Travaillons <span className="text-primary">ensemble.</span>
+          Parlons de <span className="text-primary">votre projet</span>
         </Title>
 
         {/* Description */}

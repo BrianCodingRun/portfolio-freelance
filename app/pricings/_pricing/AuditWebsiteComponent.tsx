@@ -69,7 +69,7 @@ export default function AuditWebsiteComponent() {
           </Subtitle>
 
           {/* POINTS DE VALEUR : 3 colonnes sur desktop, empilés sur mobile */}
-          <ul className="mx-auto mt-10 grid max-w-3xl gap-6 sm:grid-cols-3">
+          <ul className="mx-auto mt-10 grid max-w-2xl gap-6 sm:grid-cols-3">
             {AUDIT_POINTS.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex flex-col items-center gap-3">
                 <span className="flex size-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
@@ -115,7 +115,7 @@ export default function AuditWebsiteComponent() {
               </div>
 
               <form
-                action="/audit"
+                action="/audit-sites-web"
                 method="GET"
                 className="flex w-full flex-col gap-1 sm:flex-row"
               >

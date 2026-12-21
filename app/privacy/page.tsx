@@ -20,7 +20,7 @@ export default function PrivacyPage() {
             Politique de confidentialité
           </h1>
           <p className="text-sm text-muted-foreground">
-            Dernière mise à jour : 8 octobre 2026
+            Dernière mise à jour : 20 décembre 2026
           </p>
         </header>
 

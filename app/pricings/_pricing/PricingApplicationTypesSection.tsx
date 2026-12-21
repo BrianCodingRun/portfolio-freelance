@@ -61,7 +61,7 @@ export default function PricingApplicationTypesSection() {
         {applicationTypes.map((application) => (
           <article
             key={application.number}
-            className="border-border flex flex-col border p-6 md:p-8"
+            className="border-border flex flex-col rounded-sm border p-6 md:p-8"
           >
             <span className="text-primary mb-8 text-sm font-medium">
               {application.number}

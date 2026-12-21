@@ -10,7 +10,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/legal",
 });
 
-const LAST_UPDATE = "18 décembre 2026";
+const LAST_UPDATE = "20 décembre 2026";
 
 const sections = [
   { id: "identite", label: "Identité" },
@@ -69,7 +69,7 @@ export default function MentionsLegales() {
               {
                 label: "Nom du site",
                 value:
-                  "Nexmyr - Créateur de sites web sur-mesure et d'applications à La Réunion",
+                  "Nexmyr - Sites web sur-mesure et applications à La Réunion",
               },
               {
                 label: "Adresse",

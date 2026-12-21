@@ -1,17 +1,35 @@
 import Section from "@/components/Section";
 import { getAllChapters, getConclusion } from "@/lib/journey";
 import { buildMetadata } from "@/lib/metadata";
-
 import type { Metadata } from "next";
 import BentoJourney from "./_journey/BentoJourney";
 import HeroJourney from "./_journey/HeroJourney";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Qui suis-je",
+  title: "Brian Coupama, développeur web à La Réunion",
   description:
-    "De 2011 à 2026 : un chemin différent, fait de pauses, de rebonds et d'une vocation trouvée en chemin.",
+    "Brian Coupama, développeur web freelance à La Réunion : mon parcours, de 2011 à 2026, fait de pauses, de rebonds et d'une vocation trouvée en chemin.",
   path: "/journey",
+  image: "/assets/avatar/profile.webp",
+  imageAlt: "Brian Coupama, développeur web freelance à La Réunion",
 });
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Brian Coupama",
+  jobTitle: "Développeur web freelance",
+  url: "https://nexmyr.com/journey",
+  worksFor: {
+    "@type": "Organization",
+    name: "Nexmyr",
+    url: "https://nexmyr.com",
+  },
+  sameAs: [
+    "https://github.com/BrianCodingRun",
+    // ajoute ici ton profil LinkedIn personnel s'il existe
+  ],
+};
 
 export default function JourneyIndexPage() {
   const chapters = getAllChapters();
@@ -23,6 +41,10 @@ export default function JourneyIndexPage() {
       <HeroJourney />
       {/* BENTO GRID JOURNEY */}
       <BentoJourney chapters={chapters} conclusion={conclusion} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
     </Section>
   );
 }

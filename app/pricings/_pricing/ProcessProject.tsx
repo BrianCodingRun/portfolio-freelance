@@ -1,6 +1,6 @@
 import Section from "@/components/Section";
 import {
-  ArrowUpRight,
+  ArrowRight,
   Check,
   CodeXml,
   FileText,
@@ -115,7 +115,7 @@ export default function ProcessProject() {
           className="inline-flex items-center gap-2 border border-primary rounded-sm px-5 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
         >
           Discuter de mon projet
-          <ArrowUpRight aria-hidden="true" className="size-4" />
+          <ArrowRight aria-hidden="true" className="size-4" />
         </Link>
       </div>
     </Section>

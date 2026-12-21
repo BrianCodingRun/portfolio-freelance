@@ -5,9 +5,9 @@ import ContactSection from "./_contact/ContactSection";
 import HeroContact from "./_contact/HeroContact";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Contact",
+  title: "Contact : parlons de votre projet web à La Réunion",
   description:
-    "Discutons de votre projet ! Contactez-moi par email, téléphone ou via les réseaux sociaux. Disponible pour de nouvelles missions en développement web et mobile.",
+    "Un projet de site web ou d'application à La Réunion ? Écrivez-moi ou réservez un premier échange en ligne pour en discuter.",
   path: "/contact",
 });
 

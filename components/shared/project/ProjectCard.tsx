@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { Project } from "@/types/project";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -108,9 +108,9 @@ export function ProjectCard({ project, index = 0 }: Props) {
             Découvrir le projet
           </span>
 
-          <ArrowUpRight
+          <ArrowRight
             aria-hidden="true"
-            className="size-5 text-primary transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            className="size-5 text-primary transition-transform duration-200 group-hover:translate-x-0.5"
             strokeWidth={1.5}
           />
         </div>

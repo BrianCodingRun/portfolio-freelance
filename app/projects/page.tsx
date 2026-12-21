@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import { ProjectsClient } from "./_project/ProjectsClient";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Projets",
+  title: "Projets web et applications à La Réunion",
   description:
-    "Découvrez une sélection de mes réalisations : sites web, applications métier et solutions sur mesure développées pour répondre à des besoins concrets d'entreprises et d'indépendants.",
+    "Sites web, applications métier et solutions sur mesure réalisés pour des entreprises et indépendants à La Réunion. Découvrez mes projets.",
   path: "/projects",
 });
 
