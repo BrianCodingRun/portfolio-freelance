@@ -11,7 +11,6 @@ import { Field, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 
 import {
-  ArrowLeft,
   ArrowRight,
   CheckCircle2,
   Globe,
@@ -142,7 +141,7 @@ export default function AuditRequestForm({
 
   return (
     <Section className="relative isolate py-12 md:py-20">
-      <div className="mx-auto flex w-full max-w-xl flex-col gap-8">
+      <div className="mx-auto flex w-full flex-col gap-8">
         {/* INTRODUCTION */}
         <div className="flex flex-col items-start gap-4">
           <Badge variant="secondary" className="font-normal">
@@ -345,15 +344,6 @@ export default function AuditRequestForm({
           </Link>
           .
         </p>
-
-        {/* RETOUR */}
-        <Link
-          href="/"
-          className="inline-flex w-fit items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" aria-hidden="true" />
-          Retour à l'accueil
-        </Link>
       </div>
     </Section>
   );
