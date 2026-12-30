@@ -211,7 +211,7 @@ export default function PrivacyPage() {
         <Block title="Vos droits">
           <p>
             Vous pouvez demander l&apos;accès à vos données, leur rectification,
-            leur effacement, **la portabilité de vos données**, la limitation de
+            leur effacement, <strong>la portabilité de vos données</strong>, la limitation de
             leur traitement ou vous y opposer, et retirer votre consentement à
             tout moment. Écrivez-moi à l&apos;adresse indiquée plus haut ; je
             réponds dans un délai d&apos;un mois.
