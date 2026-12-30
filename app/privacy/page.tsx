@@ -20,7 +20,7 @@ export default function PrivacyPage() {
             Politique de confidentialité
           </h1>
           <p className="text-sm text-muted-foreground">
-            Dernière mise à jour : 20 décembre 2026
+            Dernière mise à jour : 30 décembre 2026
           </p>
         </header>
 
@@ -59,7 +59,9 @@ export default function PrivacyPage() {
             <li>
               L&apos;identifiant technique est un code haché qui change chaque
               jour : il permet de compter les visiteurs sans pouvoir vous suivre
-              d&apos;un jour à l&apos;autre.
+              d&apos;un jour à l&apos;autre. Au cours d&apos;une même journée,
+              il relie entre elles les pages que vous consultez : je peux ainsi
+              voir dans quel ordre elles ont été visitées.
             </li>
             <li>
               Les statistiques sont stockées dans une base de données MongoDB
