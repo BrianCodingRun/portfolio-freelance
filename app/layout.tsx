@@ -1,4 +1,4 @@
-import { SiteBanner } from "@/components/banner/SiteBanner";
+import { SiteAnnouncements } from "@/components/announcements/SiteAnnouncements";
 import ClientProviders from "@/components/ClientProviders";
 import Footer from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -120,9 +120,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TooltipProvider>
             <ClientProviders />
-            <div className="sticky top-0 left-0 right-0 bottom-0 w-full z-30">
-              <SiteBanner />
-              <Header />
+            {/* Sur téléphone, le bandeau défile avec la page : il prendrait
+                trop de place à côté du menu. */}
+            <div className="max-lg:contents lg:sticky lg:top-0 lg:z-30">
+              <SiteAnnouncements />
+              <div className="max-lg:sticky max-lg:top-0 max-lg:z-30">
+                <Header />
+              </div>
             </div>
             <main>{children}</main>
             <Footer />
