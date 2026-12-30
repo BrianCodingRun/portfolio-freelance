@@ -1,19 +1,25 @@
 import Subtitle from "@/components/Subtitle";
 import Title from "@/components/Title";
 import profile from "@/public/assets/avatar/profile.webp";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function HeroJourney() {
+export default function HeroJourney({ photo }: { photo: string | null }) {
   return (
     <header className="max-w-3xl space-y-6 py-10 md:py-16">
       <div className="flex items-center gap-3">
         <Image
-          src={profile}
+          src={photo ?? profile}
+          width={48}
+          height={48}
           alt="Portrait de Brian Coupama, développeur web freelance à La Réunion"
           sizes="48px"
           priority
-          className="size-12 rounded-full object-cover object-[0px_-5px] sepia"
+          className={cn(
+            "size-12 rounded-full object-cover sepia",
+            !photo && "object-[0px_-5px]",
+          )}
         />
         <p className="text-sm text-muted-foreground">
           Mon parcours · 2011 — 2026

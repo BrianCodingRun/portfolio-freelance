@@ -7,13 +7,19 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import profileBg from "@/public/assets/avatar/profile.webp";
-import type { UserType } from "@/types/user";
+import type { Profile } from "@/types/user";
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function AboutMe({ profile }: { profile: UserType | null }) {
+export default function AboutMe({ profile }: { profile: Profile }) {
+  const { job, bio, quote } = profile;
+  const name = `${profile.firstname} ${profile.lastname}`;
+  // La photo choisie dans l'administration est déjà cadrée sur le visage.
+  const photo = profile.photo ?? profileBg.src;
+  const position = profile.photo ? "" : "object-[center_-6px]";
+
   return (
     <Section className="relative xl:max-w-6xl py-4">
       <div className="w-full flex flex-col md:flex-row gap-16 items-start md:items-center justify-between">
@@ -34,44 +40,43 @@ export default function AboutMe({ profile }: { profile: UserType | null }) {
             >
               Le visage derrière <span className="text-primary">Nexmyr.</span>
               <Badge variant="outline" className="max-sm:hidden text-sm">
-                Brian Coupama • Développeur web & Fondateur de Nexmyr
+                {name} • {job}
               </Badge>
             </Title>
           </div>
           {/* ── CARTE D'IDENTITÉ (mobile uniquement) ── */}
           <div className="md:hidden flex items-center gap-3">
             <Image
-              src={profileBg.src}
-              alt="Brian Coupama, fondateur de Nexmyr"
+              src={photo}
+              alt={`${name}, ${job}`}
               width={48}
               height={48}
-              className="w-14 h-14 object-cover object-[center_-6px] border border-primary/40 shrink-0"
+              className={cn(
+                "w-14 h-14 object-cover border border-primary/40 shrink-0",
+                position,
+              )}
               loading="eager"
             />
             <div className="text-base leading-tight">
               <p className="font-semibold text-neutral-800 dark:text-zinc-200">
-                Brian Coupama
+                {name}
               </p>
               <span className="inline-flex items-center gap-0.5 text-muted-foreground">
-                Développeur Web & Fondateur de Nexmyr
+                {job}
               </span>
             </div>
           </div>
           {/* Bio */}
-          <p className="max-sm:text-lg 2xl:text-xl text-xl leading-relaxed">
-            {profile?.bio === ""
-              ? "Passionné par le développement web depuis 2021, j'ai construit mes compétences étape par étape — du titre DWWM jusqu'au Bac+3 CDA. Basé à La Réunion, j'accompagne les entreprises, indépendants et associations de l'île dans la création de sites qui leur ressemblent et qui attirent de vrais clients."
-              : profile?.bio}
+          <p className="max-sm:text-lg 2xl:text-xl text-xl leading-relaxed whitespace-pre-line">
+            {bio}
           </p>
 
           {/* Citation personnelle */}
-          <blockquote className="border-l-2 border-primary pl-4 max-sm:text-base text-lg text-muted-foreground font-light italic max-w-xl">
-            &quot;
-            {
-              "J'ai appris à douter, à recommencer, à tenir. C'est ça, aujourd'hui, que je mets dans chaque projet."
-            }
-            &quot;
-          </blockquote>
+          {quote && (
+            <blockquote className="border-l-2 border-primary pl-4 max-sm:text-base text-lg text-muted-foreground font-light italic max-w-xl">
+              « {quote} »
+            </blockquote>
+          )}
 
           {/* CTA Parcours */}
           <Link
@@ -113,11 +118,14 @@ export default function AboutMe({ profile }: { profile: UserType | null }) {
             className="p-4 border border-primary/20 rounded-sm"
           >
             <Image
-              src={profileBg.src}
-              alt="Brian Coupama développeur web freelance à La Réunion"
+              src={photo}
+              alt={`${name}, développeur web freelance à La Réunion`}
               width={320}
               height={320}
-              className="w-full h-64 md:w-80 md:h-80 object-cover object-[center_-6px] grayscale sepia group-hover:grayscale-0 group-hover:sepia-0 transition-all rounded-tr-sm rounded-tl-sm"
+              className={cn(
+                "w-full h-64 md:w-80 md:h-80 object-cover grayscale sepia group-hover:grayscale-0 group-hover:sepia-0 transition-all rounded-tr-sm rounded-tl-sm",
+                position,
+              )}
               loading="eager"
             />
             <div className="border border-primary/5 bg-primary-foreground p-4 space-y-1 rounded-br-sm rounded-bl-sm">
