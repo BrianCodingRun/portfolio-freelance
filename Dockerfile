@@ -13,6 +13,10 @@ COPY . .
 ARG API_WEBSITE_URL
 ENV API_WEBSITE_URL=$API_WEBSITE_URL
 
+# Adresse publique, inscrite dans le code du navigateur pendant la construction
+ARG NEXT_PUBLIC_ANALYTICS_API_URL=https://analytics-api.nexmyr.com/analytics
+ENV NEXT_PUBLIC_ANALYTICS_API_URL=$NEXT_PUBLIC_ANALYTICS_API_URL
+
 RUN npm run build
 
 # ---- Runner ----
