@@ -2,8 +2,10 @@ import { SiteAnnouncements } from "@/components/announcements/SiteAnnouncements"
 import ClientProviders from "@/components/ClientProviders";
 import Footer from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { LegalBar } from "@/components/maintenance/LegalBar";
 import { ThemeProvider } from "@/components/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { getClosedHeader, LEGAL } from "@/lib/maintenance/closed";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Metadata } from "next";
 import { Outfit, Syne } from "next/font/google";
@@ -109,27 +111,47 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Site fermé : ni menu, ni bandeau, ni pied de page vers des pages closes.
+  const closed = await getClosedHeader();
+
   return (
     <html
       lang="fr"
       className={`${syne.variable} ${outfit.variable} ${atkinsonMono.variable} min-h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-background antialiased font-default">
+      <body
+        data-site-closed={closed ? "" : undefined}
+        className="min-h-full bg-background antialiased font-default"
+      >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <TooltipProvider>
-            <ClientProviders />
-            {/* Sur téléphone, le bandeau défile avec la page : il prendrait
+            {closed ? (
+              <>
+                {closed === LEGAL && (
+                  <>
+                    <ClientProviders />
+                    <LegalBar />
+                  </>
+                )}
+                <main>{children}</main>
+              </>
+            ) : (
+              <>
+                <ClientProviders />
+                {/* Sur téléphone, le bandeau défile avec la page : il prendrait
                 trop de place à côté du menu. */}
-            <div className="max-lg:contents lg:sticky lg:top-0 lg:z-30">
-              <SiteAnnouncements />
-              <div className="max-lg:sticky max-lg:top-0 max-lg:z-30">
-                <Header />
-              </div>
-            </div>
-            <main>{children}</main>
-            <Footer />
+                <div className="max-lg:contents lg:sticky lg:top-0 lg:z-30">
+                  <SiteAnnouncements />
+                  <div className="max-lg:sticky max-lg:top-0 max-lg:z-30">
+                    <Header />
+                  </div>
+                </div>
+                <main>{children}</main>
+                <Footer />
+              </>
+            )}
           </TooltipProvider>
         </ThemeProvider>
         <script

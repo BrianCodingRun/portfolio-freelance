@@ -26,7 +26,8 @@ services:
           "--no-verbose",
           "--tries=1",
           "--spider",
-          "http://127.0.0.1:3000",
+          # Répond même quand le site est fermé pour maintenance.
+          "http://127.0.0.1:3000/legal",
         ]
       interval: 30s
       timeout: 5s

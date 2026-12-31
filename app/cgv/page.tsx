@@ -1215,7 +1215,7 @@ export default function CGVPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/contact"
-            className="text-xs font-medium px-3 py-2 border border-border text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200"
+            className="in-data-[site-closed]:hidden text-xs font-medium px-3 py-2 border border-border text-muted-foreground hover:border-primary/40 hover:text-primary transition-all duration-200"
           >
             Me contacter
           </Link>
