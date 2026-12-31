@@ -1,4 +1,5 @@
 import Section from "@/components/Section";
+import { getProfile } from "@/lib/api/user";
 import { getAllChapters, getConclusion } from "@/lib/journey";
 import { buildMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -31,14 +32,17 @@ const personJsonLd = {
   ],
 };
 
-export default function JourneyIndexPage() {
+export const revalidate = 60;
+
+export default async function JourneyIndexPage() {
+  const { photo } = await getProfile();
   const chapters = getAllChapters();
   const conclusion = getConclusion();
 
   return (
     <Section className="relative bg-background text-foreground">
       {/* HERO JOURNEY */}
-      <HeroJourney />
+      <HeroJourney photo={photo} />
       {/* BENTO GRID JOURNEY */}
       <BentoJourney chapters={chapters} conclusion={conclusion} />
       <script

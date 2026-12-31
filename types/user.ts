@@ -1,12 +1,11 @@
-export type UserType = {
-  _id: string;
-  avatar: {
-    url: string;
-  };
+/** Présentation gérée dans l'administration, page « Mon profil ». */
+export type Profile = {
   firstname: string;
   lastname: string;
-  username: string;
-  email: string;
-  date_of_birth: Date | string;
+  job: string;
   bio: string;
+  /** Vide : pas de citation. */
+  quote: string;
+  /** null : la photo du site est gardée. */
+  photo: string | null;
 };
